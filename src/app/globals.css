@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --brand-black: #111318;
+  --brand-blue: #1766d5;
+  --brand-off-white: #f5f6f8;
+  --brand-white: #ffffff;
+  --brand-grey: #6b7280;
+  --brand-border: #e5e7eb;
+  --brand-dark-surface: #191d25;
+  --brand-blue-hover: #1255b5;
+  --state-error: #b91c1c;
+  --state-error-border: #dc2626;
+  --state-success: #166534;
+  --state-success-bg: #f0fdf4;
+  --state-success-border: #bbf7d0;
+  background: var(--brand-off-white);
+  color: var(--brand-black);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+@theme inline {
+  --color-brand-black: var(--brand-black);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-off-white: var(--brand-off-white);
+  --color-brand-white: var(--brand-white);
+  --color-brand-grey: var(--brand-grey);
+  --color-brand-border: var(--brand-border);
+  --color-brand-dark-surface: var(--brand-dark-surface);
+  --color-brand-blue-hover: var(--brand-blue-hover);
+  --color-state-error: var(--state-error);
+  --color-state-error-border: var(--state-error-border);
+  --color-state-success: var(--state-success);
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-success-border: var(--state-success-border);
+  --font-sans: var(--font-geist-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--brand-off-white);
+  color: var(--brand-black);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand-blue);
+  color: var(--brand-white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

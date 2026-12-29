@@ -1,0 +1,38 @@
+// use prisma-8
+
+capabilities {
+  +postgres15
+  +postgresDriver
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_DISCUSSION
+  PROPOSAL_SENT
+  CONVERTED
+  REJECTED
+}
+
+model Enquiry {
+  id                     String        @id @onCreate(uuid())
+  enquiryNumber          String        @unique
+  idempotencyKey         String?       @unique
+  fullName               String
+  email                  String
+  phone                  String
+  companyName            String?
+  service                String
+  description            String
+  budget                 String?
+  timeline               String?
+  referenceWebsite       String?
+  additionalRequirements String?
+  privacyConsentAt       DateTime      @default(now())
+  status                 EnquiryStatus @default(NEW)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @onCreate(now()) @onUpdate(now())
+
+  @@index([email, createdAt])
+  @@index([status, createdAt])
+}
