@@ -1,3 +1,4 @@
+import "server-only";
 import "temporal-polyfill/full/global";
 import postgres from "@prisma/orm-postgres/runtime";
 import { contractFromJson } from "@prisma/orm-postgres/static";

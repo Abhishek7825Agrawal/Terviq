@@ -1,0 +1,597 @@
+[
+  {
+    "id": "table.AdminSession",
+    "label": "Create table \"AdminSession\"",
+    "summary": "Creates table \"AdminSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AdminSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AdminSession\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AdminSession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AdminSession\"",
+        "sql": "CREATE TABLE \"public\".\"AdminSession\" (\n  \"adminUserId\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"expiresAt\" timestamptz(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"revokedAt\" timestamptz(3),\n  \"tokenHash\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AdminSession\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AdminSession\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.AdminUser",
+    "label": "Create table \"AdminUser\"",
+    "summary": "Creates table \"AdminUser\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AdminUser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AdminUser\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminUser\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AdminUser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AdminUser\"",
+        "sql": "CREATE TABLE \"public\".\"AdminUser\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"isActive\" bool DEFAULT true NOT NULL,\n  \"passwordHash\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"AdminUser_email_normalized_ab708446\" CHECK (email = lower(btrim(email)))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AdminUser\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminUser\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AdminUser\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.EnquiryStatusChange",
+    "label": "Create table \"EnquiryStatusChange\"",
+    "summary": "Creates table \"EnquiryStatusChange\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "EnquiryStatusChange"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"EnquiryStatusChange\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"EnquiryStatusChange\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"EnquiryStatusChange\"",
+        "sql": "CREATE TABLE \"public\".\"EnquiryStatusChange\" (\n  \"adminUserId\" text NOT NULL,\n  \"changedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"enquiryId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"newStatus\" text NOT NULL,\n  \"previousStatus\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"EnquiryStatusChange_newStatus_check_5b120244\" CHECK (\"newStatus\" IN ('NEW', 'CONTACTED', 'IN_DISCUSSION', 'PROPOSAL_SENT', 'CONVERTED', 'REJECTED')),\n  CONSTRAINT \"EnquiryStatusChange_previousStatus_check_8d96bbb3\" CHECK (\"previousStatus\" IN ('NEW', 'CONTACTED', 'IN_DISCUSSION', 'PROPOSAL_SENT', 'CONVERTED', 'REJECTED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"EnquiryStatusChange\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"EnquiryStatusChange\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.AdminSession.AdminSession_tokenHash_key",
+    "label": "Add unique constraint on \"AdminSession\" (tokenHash)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "AdminSession_tokenHash_key",
+        "table": "AdminSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"AdminSession_tokenHash_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminSession_tokenHash_key",
+          "public",
+          "\"public\".\"AdminSession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"AdminSession_tokenHash_key\" on \"AdminSession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"AdminSession_tokenHash_key\"",
+        "sql": "ALTER TABLE \"public\".\"AdminSession\" ADD CONSTRAINT \"AdminSession_tokenHash_key\" UNIQUE (\"tokenHash\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"AdminSession_tokenHash_key\" exists on (tokenHash)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "AdminSession_tokenHash_key",
+          "public",
+          "\"public\".\"AdminSession\"",
+          "u",
+          "[\"tokenHash\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.AdminUser.AdminUser_email_key",
+    "label": "Add unique constraint on \"AdminUser\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "AdminUser_email_key",
+        "table": "AdminUser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"AdminUser_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminUser_email_key",
+          "public",
+          "\"public\".\"AdminUser\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"AdminUser_email_key\" on \"AdminUser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"AdminUser_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"AdminUser\" ADD CONSTRAINT \"AdminUser_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"AdminUser_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "AdminUser_email_key",
+          "public",
+          "\"public\".\"AdminUser\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminSession.AdminSession_adminUserId_expiresAt_707e5a27",
+    "label": "Create index \"AdminSession_adminUserId_expiresAt_707e5a27\" on \"AdminSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminSession_adminUserId_expiresAt_707e5a27",
+        "table": "AdminSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminSession_adminUserId_expiresAt_707e5a27\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession_adminUserId_expiresAt_707e5a27\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminSession_adminUserId_expiresAt_707e5a27\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminSession_adminUserId_expiresAt_707e5a27\"",
+        "sql": "CREATE INDEX \"AdminSession_adminUserId_expiresAt_707e5a27\" ON \"public\".\"AdminSession\" (\"adminUserId\", \"expiresAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminSession_adminUserId_expiresAt_707e5a27\" exists on \"AdminSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession_adminUserId_expiresAt_707e5a27\"",
+          "i",
+          "I",
+          "\"public\".\"AdminSession\"",
+          "btree",
+          "[\"adminUserId\",\"expiresAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminSession.AdminSession_expiresAt_idx_6b6b8c10",
+    "label": "Create index \"AdminSession_expiresAt_idx_6b6b8c10\" on \"AdminSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminSession_expiresAt_idx_6b6b8c10",
+        "table": "AdminSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminSession_expiresAt_idx_6b6b8c10\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession_expiresAt_idx_6b6b8c10\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminSession_expiresAt_idx_6b6b8c10\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminSession_expiresAt_idx_6b6b8c10\"",
+        "sql": "CREATE INDEX \"AdminSession_expiresAt_idx_6b6b8c10\" ON \"public\".\"AdminSession\" (\"expiresAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminSession_expiresAt_idx_6b6b8c10\" exists on \"AdminSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminSession_expiresAt_idx_6b6b8c10\"",
+          "i",
+          "I",
+          "\"public\".\"AdminSession\"",
+          "btree",
+          "[\"expiresAt\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryStatusChange.EnquiryStatusChange_adminUserId_changedAt_41dd522d",
+    "label": "Create index \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\" on \"EnquiryStatusChange\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryStatusChange_adminUserId_changedAt_41dd522d",
+        "table": "EnquiryStatusChange"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange_adminUserId_changedAt_41dd522d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\"",
+        "sql": "CREATE INDEX \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\" ON \"public\".\"EnquiryStatusChange\" (\"adminUserId\", \"changedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryStatusChange_adminUserId_changedAt_41dd522d\" exists on \"EnquiryStatusChange\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange_adminUserId_changedAt_41dd522d\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryStatusChange\"",
+          "btree",
+          "[\"adminUserId\",\"changedAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryStatusChange.EnquiryStatusChange_enquiryId_changedAt_a8db3c82",
+    "label": "Create index \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\" on \"EnquiryStatusChange\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryStatusChange_enquiryId_changedAt_a8db3c82",
+        "table": "EnquiryStatusChange"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\"",
+        "sql": "CREATE INDEX \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\" ON \"public\".\"EnquiryStatusChange\" (\"enquiryId\", \"changedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\" exists on \"EnquiryStatusChange\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryStatusChange_enquiryId_changedAt_a8db3c82\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryStatusChange\"",
+          "btree",
+          "[\"enquiryId\",\"changedAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.AdminSession.AdminSession_adminUserId_fkey",
+    "label": "Add foreign key \"AdminSession_adminUserId_fkey\" on \"AdminSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "AdminSession_adminUserId_fkey",
+        "table": "AdminSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"AdminSession_adminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminSession_adminUserId_fkey",
+          "public",
+          "\"public\".\"AdminSession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"AdminSession_adminUserId_fkey\" on \"AdminSession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"AdminSession_adminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"AdminSession\"\nADD CONSTRAINT \"AdminSession_adminUserId_fkey\"\nFOREIGN KEY (\"adminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"AdminSession_adminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "AdminSession_adminUserId_fkey",
+          "public",
+          "\"public\".\"AdminSession\"",
+          "f",
+          "[\"adminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryStatusChange.EnquiryStatusChange_adminUserId_fkey",
+    "label": "Add foreign key \"EnquiryStatusChange_adminUserId_fkey\" on \"EnquiryStatusChange\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryStatusChange_adminUserId_fkey",
+        "table": "EnquiryStatusChange"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryStatusChange_adminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryStatusChange_adminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryStatusChange\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryStatusChange_adminUserId_fkey\" on \"EnquiryStatusChange\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryStatusChange_adminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryStatusChange\"\nADD CONSTRAINT \"EnquiryStatusChange_adminUserId_fkey\"\nFOREIGN KEY (\"adminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryStatusChange_adminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryStatusChange_adminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryStatusChange\"",
+          "f",
+          "[\"adminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryStatusChange.EnquiryStatusChange_enquiryId_fkey",
+    "label": "Add foreign key \"EnquiryStatusChange_enquiryId_fkey\" on \"EnquiryStatusChange\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryStatusChange_enquiryId_fkey",
+        "table": "EnquiryStatusChange"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryStatusChange_enquiryId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryStatusChange_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryStatusChange\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryStatusChange_enquiryId_fkey\" on \"EnquiryStatusChange\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryStatusChange_enquiryId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryStatusChange\"\nADD CONSTRAINT \"EnquiryStatusChange_enquiryId_fkey\"\nFOREIGN KEY (\"enquiryId\")\nREFERENCES \"public\".\"Enquiry\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryStatusChange_enquiryId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryStatusChange_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryStatusChange\"",
+          "f",
+          "[\"enquiryId\"]",
+          "\"public\".\"Enquiry\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,2186 @@
+[
+  {
+    "id": "dropCheckConstraint.AdminAuditLog.AdminAuditLog_action_check_f38d4e88",
+    "label": "Drop check constraint \"AdminAuditLog_action_check_f38d4e88\" on \"AdminAuditLog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "AdminAuditLog_action_check_f38d4e88",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"AdminAuditLog_action_check_f38d4e88\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminAuditLog_action_check_f38d4e88",
+          "public",
+          "\"public\".\"AdminAuditLog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"AdminAuditLog_action_check_f38d4e88\" on \"AdminAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"AdminAuditLog_action_check_f38d4e88\"",
+        "sql": "ALTER TABLE \"public\".\"AdminAuditLog\" DROP CONSTRAINT \"AdminAuditLog_action_check_f38d4e88\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"AdminAuditLog_action_check_f38d4e88\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminAuditLog_action_check_f38d4e88",
+          "public",
+          "\"public\".\"AdminAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"AdminAuditLog_action_check_f38d4e88\" on \"AdminAuditLog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropCheckConstraint.ClientAuditLog.ClientAuditLog_action_check_7be81c53",
+    "label": "Drop check constraint \"ClientAuditLog_action_check_7be81c53\" on \"ClientAuditLog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "ClientAuditLog_action_check_7be81c53",
+        "table": "ClientAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ClientAuditLog_action_check_7be81c53\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ClientAuditLog_action_check_7be81c53",
+          "public",
+          "\"public\".\"ClientAuditLog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"ClientAuditLog_action_check_7be81c53\" on \"ClientAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"ClientAuditLog_action_check_7be81c53\"",
+        "sql": "ALTER TABLE \"public\".\"ClientAuditLog\" DROP CONSTRAINT \"ClientAuditLog_action_check_7be81c53\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"ClientAuditLog_action_check_7be81c53\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ClientAuditLog_action_check_7be81c53",
+          "public",
+          "\"public\".\"ClientAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ClientAuditLog_action_check_7be81c53\" on \"ClientAuditLog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.DeliverableRevisionRequest",
+    "label": "Create table \"DeliverableRevisionRequest\"",
+    "summary": "Creates table \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"DeliverableRevisionRequest\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"DeliverableRevisionRequest\"",
+        "sql": "CREATE TABLE \"public\".\"DeliverableRevisionRequest\" (\n  \"adminResponse\" text,\n  \"clientId\" text NOT NULL,\n  \"clientUserId\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"deliverableId\" text NOT NULL,\n  \"description\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"projectId\" text NOT NULL,\n  \"resolvedAt\" timestamptz(3),\n  \"reviewedByAdminUserId\" text,\n  \"status\" text DEFAULT 'OPEN' NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"DeliverableRevisionRequest_status_check_36100c22\" CHECK (\"status\" IN ('OPEN', 'IN_REVIEW', 'RESOLVED', 'DECLINED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"DeliverableRevisionRequest\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"DeliverableRevisionRequest\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ProjectDeliverable",
+    "label": "Create table \"ProjectDeliverable\"",
+    "summary": "Creates table \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ProjectDeliverable\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ProjectDeliverable\"",
+        "sql": "CREATE TABLE \"public\".\"ProjectDeliverable\" (\n  \"byteSize\" int4,\n  \"clientId\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"createdByAdminUserId\" text NOT NULL,\n  \"deliverableKey\" text NOT NULL,\n  \"description\" text,\n  \"id\" text NOT NULL,\n  \"milestoneId\" text,\n  \"mimeType\" text,\n  \"originalFileName\" text,\n  \"projectId\" text NOT NULL,\n  \"reviewStatus\" text DEFAULT 'PENDING_REVIEW' NOT NULL,\n  \"reviewedAt\" timestamptz(3),\n  \"reviewedByClientUserId\" text,\n  \"sha256Checksum\" text,\n  \"storageKey\" text,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  \"version\" int4 DEFAULT 1 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"ProjectDeliverable_byteSize_positive_49bcfd42\" CHECK (\"byteSize\" IS NULL OR \"byteSize\" > 0),\n  CONSTRAINT \"ProjectDeliverable_reviewStatus_check_251b9ad9\" CHECK (\"reviewStatus\" IN ('PENDING_REVIEW', 'APPROVED', 'REVISION_REQUESTED')),\n  CONSTRAINT \"ProjectDeliverable_review_actor_consistent_3b114249\" CHECK ((\"reviewedAt\" IS NULL) = (\"reviewedByClientUserId\" IS NULL)),\n  CONSTRAINT \"ProjectDeliverable_review_status_consistent_9d8b4986\" CHECK ((\"reviewStatus\" = 'PENDING_REVIEW' AND \"reviewedAt\" IS NULL) OR (\"reviewStatus\" IN ('APPROVED', 'REVISION_REQUESTED') AND \"reviewedAt\" IS NOT NULL)),\n  CONSTRAINT \"ProjectDeliverable_storage_metadata_consistent_ccf59ef5\" CHECK ((\"storageKey\" IS NULL) = (\"originalFileName\" IS NULL) AND (\"storageKey\" IS NULL) = (\"mimeType\" IS NULL) AND (\"storageKey\" IS NULL) = (\"byteSize\" IS NULL) AND (\"storageKey\" IS NULL) = (\"sha256Checksum\" IS NULL)),\n  CONSTRAINT \"ProjectDeliverable_version_positive_efd86c31\" CHECK (\"version\" >= 1)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ProjectDeliverable\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ProjectDeliverable\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ProjectMilestone",
+    "label": "Create table \"ProjectMilestone\"",
+    "summary": "Creates table \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ProjectMilestone\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ProjectMilestone\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ProjectMilestone\"",
+        "sql": "CREATE TABLE \"public\".\"ProjectMilestone\" (\n  \"completedAt\" timestamptz(3),\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"createdByAdminUserId\" text NOT NULL,\n  \"description\" text,\n  \"dueDate\" timestamptz(3),\n  \"id\" text NOT NULL,\n  \"progress\" int4 DEFAULT 0 NOT NULL,\n  \"projectId\" text NOT NULL,\n  \"sortOrder\" int4 DEFAULT 0 NOT NULL,\n  \"startDate\" timestamptz(3),\n  \"status\" text DEFAULT 'PLANNED' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"ProjectMilestone_dates_order_ccc45f3b\" CHECK (\"startDate\" IS NULL OR \"dueDate\" IS NULL OR \"dueDate\" >= \"startDate\"),\n  CONSTRAINT \"ProjectMilestone_progress_range_6593f215\" CHECK (\"progress\" >= 0 AND \"progress\" <= 100),\n  CONSTRAINT \"ProjectMilestone_sortOrder_non_negative_79ae4628\" CHECK (\"sortOrder\" >= 0),\n  CONSTRAINT \"ProjectMilestone_status_check_8283e992\" CHECK (\"status\" IN ('PLANNED', 'IN_PROGRESS', 'COMPLETED', 'BLOCKED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ProjectMilestone\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ProjectMilestone\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.AdminAuditLog.AdminAuditLog_action_check_e587bdc0",
+    "label": "Add check constraint \"AdminAuditLog_action_check_e587bdc0\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "AdminAuditLog_action_check_e587bdc0",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"AdminAuditLog_action_check_e587bdc0\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminAuditLog_action_check_e587bdc0",
+          "public",
+          "\"public\".\"AdminAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"AdminAuditLog_action_check_e587bdc0\" on \"AdminAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"AdminAuditLog_action_check_e587bdc0\"",
+        "sql": "ALTER TABLE \"public\".\"AdminAuditLog\" ADD CONSTRAINT \"AdminAuditLog_action_check_e587bdc0\" CHECK (\"action\" IN ('ADMIN_LOGIN', 'ADMIN_LOGOUT', 'ADMIN_PROFILE_UPDATED', 'ADMIN_PASSWORD_CHANGED', 'CLIENT_UPDATED', 'CLIENT_PORTAL_ACCESS_PROVISIONED', 'CLIENT_PORTAL_ACCESS_UPDATED', 'PROJECT_CREATED', 'PROJECT_UPDATED', 'MILESTONE_CREATED', 'MILESTONE_UPDATED', 'DELIVERABLE_CREATED', 'DELIVERABLE_UPDATED', 'REVISION_REQUEST_UPDATED', 'ENQUIRY_CONVERTED', 'BUSINESS_PROFILE_UPDATED'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"AdminAuditLog_action_check_e587bdc0\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "AdminAuditLog_action_check_e587bdc0",
+          "public",
+          "\"public\".\"AdminAuditLog\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.ClientAuditLog.ClientAuditLog_action_check_5c182272",
+    "label": "Add check constraint \"ClientAuditLog_action_check_5c182272\" on \"ClientAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "ClientAuditLog_action_check_5c182272",
+        "table": "ClientAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ClientAuditLog_action_check_5c182272\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ClientAuditLog_action_check_5c182272",
+          "public",
+          "\"public\".\"ClientAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ClientAuditLog_action_check_5c182272\" on \"ClientAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"ClientAuditLog_action_check_5c182272\"",
+        "sql": "ALTER TABLE \"public\".\"ClientAuditLog\" ADD CONSTRAINT \"ClientAuditLog_action_check_5c182272\" CHECK (\"action\" IN ('PORTAL_LOGIN', 'PORTAL_LOGOUT', 'PORTAL_PASSWORD_CHANGED', 'PORTAL_PROFILE_UPDATED', 'DELIVERABLE_APPROVED', 'REVISION_REQUEST_SUBMITTED'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"ClientAuditLog_action_check_5c182272\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "ClientAuditLog_action_check_5c182272",
+          "public",
+          "\"public\".\"ClientAuditLog\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ClientUser.ClientUser_id_clientId_key",
+    "label": "Add unique constraint on \"ClientUser\" (id, clientId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ClientUser_id_clientId_key",
+        "table": "ClientUser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ClientUser_id_clientId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ClientUser_id_clientId_key",
+          "public",
+          "\"public\".\"ClientUser\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ClientUser_id_clientId_key\" on \"ClientUser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ClientUser_id_clientId_key\"",
+        "sql": "ALTER TABLE \"public\".\"ClientUser\" ADD CONSTRAINT \"ClientUser_id_clientId_key\" UNIQUE (\"id\", \"clientId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ClientUser_id_clientId_key\" exists on (id, clientId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ClientUser_id_clientId_key",
+          "public",
+          "\"public\".\"ClientUser\"",
+          "u",
+          "[\"id\",\"clientId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Project.Project_id_clientId_key",
+    "label": "Add unique constraint on \"Project\" (id, clientId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Project_id_clientId_key",
+        "table": "Project"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Project_id_clientId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Project_id_clientId_key",
+          "public",
+          "\"public\".\"Project\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Project_id_clientId_key\" on \"Project\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Project_id_clientId_key\"",
+        "sql": "ALTER TABLE \"public\".\"Project\" ADD CONSTRAINT \"Project_id_clientId_key\" UNIQUE (\"id\", \"clientId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Project_id_clientId_key\" exists on (id, clientId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Project_id_clientId_key",
+          "public",
+          "\"public\".\"Project\"",
+          "u",
+          "[\"id\",\"clientId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ProjectDeliverable.ProjectDeliverable_id_projectId_key",
+    "label": "Add unique constraint on \"ProjectDeliverable\" (id, projectId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ProjectDeliverable_id_projectId_key",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ProjectDeliverable_id_projectId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_id_projectId_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ProjectDeliverable_id_projectId_key\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ProjectDeliverable_id_projectId_key\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\" ADD CONSTRAINT \"ProjectDeliverable_id_projectId_key\" UNIQUE (\"id\", \"projectId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ProjectDeliverable_id_projectId_key\" exists on (id, projectId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_id_projectId_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "u",
+          "[\"id\",\"projectId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ProjectDeliverable.ProjectDeliverable_projectId_deliverableKey_version_key",
+    "label": "Add unique constraint on \"ProjectDeliverable\" (projectId, deliverableKey, version)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ProjectDeliverable_projectId_deliverableKey_version_key",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ProjectDeliverable_projectId_deliverableKey_version_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_projectId_deliverableKey_version_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ProjectDeliverable_projectId_deliverableKey_version_key\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ProjectDeliverable_projectId_deliverableKey_version_key\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\" ADD CONSTRAINT \"ProjectDeliverable_projectId_deliverableKey_version_key\" UNIQUE (\"projectId\", \"deliverableKey\", \"version\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ProjectDeliverable_projectId_deliverableKey_version_key\" exists on (projectId, deliverableKey, version)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_projectId_deliverableKey_version_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "u",
+          "[\"projectId\",\"deliverableKey\",\"version\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ProjectDeliverable.ProjectDeliverable_storageKey_key",
+    "label": "Add unique constraint on \"ProjectDeliverable\" (storageKey)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ProjectDeliverable_storageKey_key",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ProjectDeliverable_storageKey_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_storageKey_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ProjectDeliverable_storageKey_key\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ProjectDeliverable_storageKey_key\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\" ADD CONSTRAINT \"ProjectDeliverable_storageKey_key\" UNIQUE (\"storageKey\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ProjectDeliverable_storageKey_key\" exists on (storageKey)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_storageKey_key",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "u",
+          "[\"storageKey\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ProjectMilestone.ProjectMilestone_id_projectId_key",
+    "label": "Add unique constraint on \"ProjectMilestone\" (id, projectId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ProjectMilestone_id_projectId_key",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ProjectMilestone_id_projectId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectMilestone_id_projectId_key",
+          "public",
+          "\"public\".\"ProjectMilestone\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ProjectMilestone_id_projectId_key\" on \"ProjectMilestone\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ProjectMilestone_id_projectId_key\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectMilestone\" ADD CONSTRAINT \"ProjectMilestone_id_projectId_key\" UNIQUE (\"id\", \"projectId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ProjectMilestone_id_projectId_key\" exists on (id, projectId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ProjectMilestone_id_projectId_key",
+          "public",
+          "\"public\".\"ProjectMilestone\"",
+          "u",
+          "[\"id\",\"projectId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_clientId_status_a85608f5",
+    "label": "Create index \"DeliverableRevisionRequest_clientId_status_a85608f5\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_clientId_status_a85608f5",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_clientId_status_a85608f5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientId_status_a85608f5\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_clientId_status_a85608f5\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_clientId_status_a85608f5\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_clientId_status_a85608f5\" ON \"public\".\"DeliverableRevisionRequest\" (\"clientId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_clientId_status_a85608f5\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientId_status_a85608f5\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"clientId\",\"status\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573",
+    "label": "Create index \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\" ON \"public\".\"DeliverableRevisionRequest\" (\"clientUserId\", \"clientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"clientUserId\",\"clientId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e",
+    "label": "Create index \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\" ON \"public\".\"DeliverableRevisionRequest\" (\"clientUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"clientUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_deliverableId_createdAt_83d1a636",
+    "label": "Create index \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_deliverableId_createdAt_83d1a636",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\" ON \"public\".\"DeliverableRevisionRequest\" (\"deliverableId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_deliverableId_createdAt_83d1a636\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"deliverableId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d",
+    "label": "Create index \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\" ON \"public\".\"DeliverableRevisionRequest\" (\"deliverableId\", \"projectId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"deliverableId\",\"projectId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_projectId_clientId_idx_d034df3a",
+    "label": "Create index \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_projectId_clientId_idx_d034df3a",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\" ON \"public\".\"DeliverableRevisionRequest\" (\"projectId\", \"clientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_projectId_clientId_idx_d034df3a\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"projectId\",\"clientId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_projectId_createdAt_d2d6484f",
+    "label": "Create index \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_projectId_createdAt_d2d6484f",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\" ON \"public\".\"DeliverableRevisionRequest\" (\"projectId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_projectId_createdAt_d2d6484f\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"projectId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DeliverableRevisionRequest.DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea",
+    "label": "Create index \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\"",
+        "sql": "CREATE INDEX \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\" ON \"public\".\"DeliverableRevisionRequest\" (\"reviewedByAdminUserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\" exists on \"DeliverableRevisionRequest\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea\"",
+          "i",
+          "I",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "btree",
+          "[\"reviewedByAdminUserId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_clientId_reviewStatus_6626d432",
+    "label": "Create index \"ProjectDeliverable_clientId_reviewStatus_6626d432\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_clientId_reviewStatus_6626d432",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_clientId_reviewStatus_6626d432\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_clientId_reviewStatus_6626d432\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_clientId_reviewStatus_6626d432\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_clientId_reviewStatus_6626d432\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_clientId_reviewStatus_6626d432\" ON \"public\".\"ProjectDeliverable\" (\"clientId\", \"reviewStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_clientId_reviewStatus_6626d432\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_clientId_reviewStatus_6626d432\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"clientId\",\"reviewStatus\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_createdByAdminUserId_createdAt_3c703351",
+    "label": "Create index \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_createdByAdminUserId_createdAt_3c703351",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\" ON \"public\".\"ProjectDeliverable\" (\"createdByAdminUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_createdByAdminUserId_createdAt_3c703351\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"createdByAdminUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_milestoneId_projectId_e3ea4f2b",
+    "label": "Create index \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_milestoneId_projectId_e3ea4f2b",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\" ON \"public\".\"ProjectDeliverable\" (\"milestoneId\", \"projectId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_milestoneId_projectId_e3ea4f2b\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"milestoneId\",\"projectId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_projectId_clientId_idx_d034df3a",
+    "label": "Create index \"ProjectDeliverable_projectId_clientId_idx_d034df3a\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_projectId_clientId_idx_d034df3a",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_projectId_clientId_idx_d034df3a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_clientId_idx_d034df3a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_projectId_clientId_idx_d034df3a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_projectId_clientId_idx_d034df3a\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_projectId_clientId_idx_d034df3a\" ON \"public\".\"ProjectDeliverable\" (\"projectId\", \"clientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_projectId_clientId_idx_d034df3a\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_clientId_idx_d034df3a\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"projectId\",\"clientId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_projectId_createdAt_d2d6484f",
+    "label": "Create index \"ProjectDeliverable_projectId_createdAt_d2d6484f\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_projectId_createdAt_d2d6484f",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_projectId_createdAt_d2d6484f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_createdAt_d2d6484f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_projectId_createdAt_d2d6484f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_projectId_createdAt_d2d6484f\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_projectId_createdAt_d2d6484f\" ON \"public\".\"ProjectDeliverable\" (\"projectId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_projectId_createdAt_d2d6484f\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_createdAt_d2d6484f\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"projectId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_projectId_reviewStatus_5bf0f5d3",
+    "label": "Create index \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_projectId_reviewStatus_5bf0f5d3",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\" ON \"public\".\"ProjectDeliverable\" (\"projectId\", \"reviewStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_projectId_reviewStatus_5bf0f5d3\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"projectId\",\"reviewStatus\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectDeliverable.ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9",
+    "label": "Create index \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\"",
+        "sql": "CREATE INDEX \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\" ON \"public\".\"ProjectDeliverable\" (\"reviewedByClientUserId\", \"clientId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\" exists on \"ProjectDeliverable\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectDeliverable\"",
+          "btree",
+          "[\"reviewedByClientUserId\",\"clientId\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectMilestone.ProjectMilestone_createdByAdminUserId_createdAt_3c703351",
+    "label": "Create index \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectMilestone_createdByAdminUserId_createdAt_3c703351",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\"",
+        "sql": "CREATE INDEX \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\" ON \"public\".\"ProjectMilestone\" (\"createdByAdminUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\" exists on \"ProjectMilestone\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_createdByAdminUserId_createdAt_3c703351\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectMilestone\"",
+          "btree",
+          "[\"createdByAdminUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectMilestone.ProjectMilestone_dueDate_idx_fb527616",
+    "label": "Create index \"ProjectMilestone_dueDate_idx_fb527616\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectMilestone_dueDate_idx_fb527616",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectMilestone_dueDate_idx_fb527616\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_dueDate_idx_fb527616\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectMilestone_dueDate_idx_fb527616\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectMilestone_dueDate_idx_fb527616\"",
+        "sql": "CREATE INDEX \"ProjectMilestone_dueDate_idx_fb527616\" ON \"public\".\"ProjectMilestone\" (\"dueDate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectMilestone_dueDate_idx_fb527616\" exists on \"ProjectMilestone\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_dueDate_idx_fb527616\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectMilestone\"",
+          "btree",
+          "[\"dueDate\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectMilestone.ProjectMilestone_projectId_sortOrder_853b79e8",
+    "label": "Create index \"ProjectMilestone_projectId_sortOrder_853b79e8\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectMilestone_projectId_sortOrder_853b79e8",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectMilestone_projectId_sortOrder_853b79e8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_projectId_sortOrder_853b79e8\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectMilestone_projectId_sortOrder_853b79e8\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectMilestone_projectId_sortOrder_853b79e8\"",
+        "sql": "CREATE INDEX \"ProjectMilestone_projectId_sortOrder_853b79e8\" ON \"public\".\"ProjectMilestone\" (\"projectId\", \"sortOrder\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectMilestone_projectId_sortOrder_853b79e8\" exists on \"ProjectMilestone\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_projectId_sortOrder_853b79e8\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectMilestone\"",
+          "btree",
+          "[\"projectId\",\"sortOrder\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProjectMilestone.ProjectMilestone_projectId_status_57a5993e",
+    "label": "Create index \"ProjectMilestone_projectId_status_57a5993e\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProjectMilestone_projectId_status_57a5993e",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProjectMilestone_projectId_status_57a5993e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_projectId_status_57a5993e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProjectMilestone_projectId_status_57a5993e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProjectMilestone_projectId_status_57a5993e\"",
+        "sql": "CREATE INDEX \"ProjectMilestone_projectId_status_57a5993e\" ON \"public\".\"ProjectMilestone\" (\"projectId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProjectMilestone_projectId_status_57a5993e\" exists on \"ProjectMilestone\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProjectMilestone_projectId_status_57a5993e\"",
+          "i",
+          "I",
+          "\"public\".\"ProjectMilestone\"",
+          "btree",
+          "[\"projectId\",\"status\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DeliverableRevisionRequest.DeliverableRevisionRequest_clientId_fkey",
+    "label": "Add foreign key \"DeliverableRevisionRequest_clientId_fkey\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DeliverableRevisionRequest_clientId_fkey",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DeliverableRevisionRequest_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DeliverableRevisionRequest_clientId_fkey\" on \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DeliverableRevisionRequest_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DeliverableRevisionRequest\"\nADD CONSTRAINT \"DeliverableRevisionRequest_clientId_fkey\"\nFOREIGN KEY (\"clientId\")\nREFERENCES \"public\".\"Client\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DeliverableRevisionRequest_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "f",
+          "[\"clientId\"]",
+          "\"public\".\"Client\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DeliverableRevisionRequest.DeliverableRevisionRequest_clientUserId_clientId_fkey",
+    "label": "Add foreign key \"DeliverableRevisionRequest_clientUserId_clientId_fkey\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DeliverableRevisionRequest_clientUserId_clientId_fkey",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DeliverableRevisionRequest_clientUserId_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_clientUserId_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DeliverableRevisionRequest_clientUserId_clientId_fkey\" on \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DeliverableRevisionRequest_clientUserId_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DeliverableRevisionRequest\"\nADD CONSTRAINT \"DeliverableRevisionRequest_clientUserId_clientId_fkey\"\nFOREIGN KEY (\"clientUserId\", \"clientId\")\nREFERENCES \"public\".\"ClientUser\" (\"id\", \"clientId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DeliverableRevisionRequest_clientUserId_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_clientUserId_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "f",
+          "[\"clientUserId\",\"clientId\"]",
+          "\"public\".\"ClientUser\"",
+          "[\"id\",\"clientId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DeliverableRevisionRequest.DeliverableRevisionRequest_deliverableId_projectId_fkey",
+    "label": "Add foreign key \"DeliverableRevisionRequest_deliverableId_projectId_fkey\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DeliverableRevisionRequest_deliverableId_projectId_fkey",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DeliverableRevisionRequest_deliverableId_projectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_deliverableId_projectId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DeliverableRevisionRequest_deliverableId_projectId_fkey\" on \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DeliverableRevisionRequest_deliverableId_projectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DeliverableRevisionRequest\"\nADD CONSTRAINT \"DeliverableRevisionRequest_deliverableId_projectId_fkey\"\nFOREIGN KEY (\"deliverableId\", \"projectId\")\nREFERENCES \"public\".\"ProjectDeliverable\" (\"id\", \"projectId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DeliverableRevisionRequest_deliverableId_projectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_deliverableId_projectId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "f",
+          "[\"deliverableId\",\"projectId\"]",
+          "\"public\".\"ProjectDeliverable\"",
+          "[\"id\",\"projectId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DeliverableRevisionRequest.DeliverableRevisionRequest_projectId_clientId_fkey",
+    "label": "Add foreign key \"DeliverableRevisionRequest_projectId_clientId_fkey\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DeliverableRevisionRequest_projectId_clientId_fkey",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DeliverableRevisionRequest_projectId_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_projectId_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DeliverableRevisionRequest_projectId_clientId_fkey\" on \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DeliverableRevisionRequest_projectId_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DeliverableRevisionRequest\"\nADD CONSTRAINT \"DeliverableRevisionRequest_projectId_clientId_fkey\"\nFOREIGN KEY (\"projectId\", \"clientId\")\nREFERENCES \"public\".\"Project\" (\"id\", \"clientId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DeliverableRevisionRequest_projectId_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_projectId_clientId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "f",
+          "[\"projectId\",\"clientId\"]",
+          "\"public\".\"Project\"",
+          "[\"id\",\"clientId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DeliverableRevisionRequest.DeliverableRevisionRequest_reviewedByAdminUserId_fkey",
+    "label": "Add foreign key \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\" on \"DeliverableRevisionRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DeliverableRevisionRequest_reviewedByAdminUserId_fkey",
+        "table": "DeliverableRevisionRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_reviewedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\" on \"DeliverableRevisionRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DeliverableRevisionRequest\"\nADD CONSTRAINT \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\"\nFOREIGN KEY (\"reviewedByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DeliverableRevisionRequest_reviewedByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DeliverableRevisionRequest_reviewedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"DeliverableRevisionRequest\"",
+          "f",
+          "[\"reviewedByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectDeliverable.ProjectDeliverable_clientId_fkey",
+    "label": "Add foreign key \"ProjectDeliverable_clientId_fkey\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectDeliverable_clientId_fkey",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectDeliverable_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectDeliverable_clientId_fkey\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectDeliverable_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\"\nADD CONSTRAINT \"ProjectDeliverable_clientId_fkey\"\nFOREIGN KEY (\"clientId\")\nREFERENCES \"public\".\"Client\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectDeliverable_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "f",
+          "[\"clientId\"]",
+          "\"public\".\"Client\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectDeliverable.ProjectDeliverable_createdByAdminUserId_fkey",
+    "label": "Add foreign key \"ProjectDeliverable_createdByAdminUserId_fkey\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectDeliverable_createdByAdminUserId_fkey",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectDeliverable_createdByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectDeliverable_createdByAdminUserId_fkey\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectDeliverable_createdByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\"\nADD CONSTRAINT \"ProjectDeliverable_createdByAdminUserId_fkey\"\nFOREIGN KEY (\"createdByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectDeliverable_createdByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "f",
+          "[\"createdByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectDeliverable.ProjectDeliverable_milestoneId_projectId_fkey",
+    "label": "Add foreign key \"ProjectDeliverable_milestoneId_projectId_fkey\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectDeliverable_milestoneId_projectId_fkey",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectDeliverable_milestoneId_projectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_milestoneId_projectId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectDeliverable_milestoneId_projectId_fkey\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectDeliverable_milestoneId_projectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\"\nADD CONSTRAINT \"ProjectDeliverable_milestoneId_projectId_fkey\"\nFOREIGN KEY (\"milestoneId\", \"projectId\")\nREFERENCES \"public\".\"ProjectMilestone\" (\"id\", \"projectId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectDeliverable_milestoneId_projectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_milestoneId_projectId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "f",
+          "[\"milestoneId\",\"projectId\"]",
+          "\"public\".\"ProjectMilestone\"",
+          "[\"id\",\"projectId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectDeliverable.ProjectDeliverable_projectId_clientId_fkey",
+    "label": "Add foreign key \"ProjectDeliverable_projectId_clientId_fkey\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectDeliverable_projectId_clientId_fkey",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectDeliverable_projectId_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_projectId_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectDeliverable_projectId_clientId_fkey\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectDeliverable_projectId_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\"\nADD CONSTRAINT \"ProjectDeliverable_projectId_clientId_fkey\"\nFOREIGN KEY (\"projectId\", \"clientId\")\nREFERENCES \"public\".\"Project\" (\"id\", \"clientId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectDeliverable_projectId_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_projectId_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "f",
+          "[\"projectId\",\"clientId\"]",
+          "\"public\".\"Project\"",
+          "[\"id\",\"clientId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectDeliverable.ProjectDeliverable_reviewedByClientUserId_clientId_fkey",
+    "label": "Add foreign key \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\" on \"ProjectDeliverable\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectDeliverable_reviewedByClientUserId_clientId_fkey",
+        "table": "ProjectDeliverable"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_reviewedByClientUserId_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\" on \"ProjectDeliverable\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectDeliverable\"\nADD CONSTRAINT \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\"\nFOREIGN KEY (\"reviewedByClientUserId\", \"clientId\")\nREFERENCES \"public\".\"ClientUser\" (\"id\", \"clientId\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectDeliverable_reviewedByClientUserId_clientId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectDeliverable_reviewedByClientUserId_clientId_fkey",
+          "public",
+          "\"public\".\"ProjectDeliverable\"",
+          "f",
+          "[\"reviewedByClientUserId\",\"clientId\"]",
+          "\"public\".\"ClientUser\"",
+          "[\"id\",\"clientId\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectMilestone.ProjectMilestone_createdByAdminUserId_fkey",
+    "label": "Add foreign key \"ProjectMilestone_createdByAdminUserId_fkey\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectMilestone_createdByAdminUserId_fkey",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectMilestone_createdByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectMilestone_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"ProjectMilestone\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectMilestone_createdByAdminUserId_fkey\" on \"ProjectMilestone\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectMilestone_createdByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectMilestone\"\nADD CONSTRAINT \"ProjectMilestone_createdByAdminUserId_fkey\"\nFOREIGN KEY (\"createdByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectMilestone_createdByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectMilestone_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"ProjectMilestone\"",
+          "f",
+          "[\"createdByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProjectMilestone.ProjectMilestone_projectId_fkey",
+    "label": "Add foreign key \"ProjectMilestone_projectId_fkey\" on \"ProjectMilestone\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProjectMilestone_projectId_fkey",
+        "table": "ProjectMilestone"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProjectMilestone_projectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProjectMilestone_projectId_fkey",
+          "public",
+          "\"public\".\"ProjectMilestone\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProjectMilestone_projectId_fkey\" on \"ProjectMilestone\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProjectMilestone_projectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProjectMilestone\"\nADD CONSTRAINT \"ProjectMilestone_projectId_fkey\"\nFOREIGN KEY (\"projectId\")\nREFERENCES \"public\".\"Project\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProjectMilestone_projectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProjectMilestone_projectId_fkey",
+          "public",
+          "\"public\".\"ProjectMilestone\"",
+          "f",
+          "[\"projectId\"]",
+          "\"public\".\"Project\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  }
+]

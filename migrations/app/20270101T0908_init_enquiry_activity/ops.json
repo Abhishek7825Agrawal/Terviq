@@ -1,0 +1,654 @@
+[
+  {
+    "id": "table.EnquiryFollowUp",
+    "label": "Create table \"EnquiryFollowUp\"",
+    "summary": "Creates table \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"EnquiryFollowUp\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"EnquiryFollowUp\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"EnquiryFollowUp\"",
+        "sql": "CREATE TABLE \"public\".\"EnquiryFollowUp\" (\n  \"completedAt\" timestamptz(3),\n  \"completedByAdminUserId\" text,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"createdByAdminUserId\" text NOT NULL,\n  \"enquiryId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"scheduledFor\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"EnquiryFollowUp_completion_actor_consistent_4dba47c1\" CHECK ((\"completedAt\" IS NULL) = (\"completedByAdminUserId\" IS NULL))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"EnquiryFollowUp\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"EnquiryFollowUp\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.EnquiryInternalNote",
+    "label": "Create table \"EnquiryInternalNote\"",
+    "summary": "Creates table \"EnquiryInternalNote\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "EnquiryInternalNote"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"EnquiryInternalNote\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"EnquiryInternalNote\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"EnquiryInternalNote\"",
+        "sql": "CREATE TABLE \"public\".\"EnquiryInternalNote\" (\n  \"adminUserId\" text NOT NULL,\n  \"body\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"enquiryId\" text NOT NULL,\n  \"id\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"EnquiryInternalNote\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"EnquiryInternalNote\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryFollowUp.EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f",
+    "label": "Create index \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\"",
+        "sql": "CREATE INDEX \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\" ON \"public\".\"EnquiryFollowUp\" (\"completedByAdminUserId\", \"completedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\" exists on \"EnquiryFollowUp\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryFollowUp\"",
+          "btree",
+          "[\"completedByAdminUserId\",\"completedAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryFollowUp.EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351",
+    "label": "Create index \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\"",
+        "sql": "CREATE INDEX \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\" ON \"public\".\"EnquiryFollowUp\" (\"createdByAdminUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\" exists on \"EnquiryFollowUp\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryFollowUp\"",
+          "btree",
+          "[\"createdByAdminUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryFollowUp.EnquiryFollowUp_enquiryId_completedAt_f04ccc26",
+    "label": "Create index \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryFollowUp_enquiryId_completedAt_f04ccc26",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\"",
+        "sql": "CREATE INDEX \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\" ON \"public\".\"EnquiryFollowUp\" (\"enquiryId\", \"completedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\" exists on \"EnquiryFollowUp\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_enquiryId_completedAt_f04ccc26\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryFollowUp\"",
+          "btree",
+          "[\"enquiryId\",\"completedAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryFollowUp.EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1",
+    "label": "Create index \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\"",
+        "sql": "CREATE INDEX \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\" ON \"public\".\"EnquiryFollowUp\" (\"enquiryId\", \"scheduledFor\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\" exists on \"EnquiryFollowUp\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryFollowUp\"",
+          "btree",
+          "[\"enquiryId\",\"scheduledFor\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryInternalNote.EnquiryInternalNote_adminUserId_createdAt_ffd56a6d",
+    "label": "Create index \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\" on \"EnquiryInternalNote\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryInternalNote_adminUserId_createdAt_ffd56a6d",
+        "table": "EnquiryInternalNote"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\"",
+        "sql": "CREATE INDEX \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\" ON \"public\".\"EnquiryInternalNote\" (\"adminUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\" exists on \"EnquiryInternalNote\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote_adminUserId_createdAt_ffd56a6d\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryInternalNote\"",
+          "btree",
+          "[\"adminUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EnquiryInternalNote.EnquiryInternalNote_enquiryId_createdAt_46b42754",
+    "label": "Create index \"EnquiryInternalNote_enquiryId_createdAt_46b42754\" on \"EnquiryInternalNote\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EnquiryInternalNote_enquiryId_createdAt_46b42754",
+        "table": "EnquiryInternalNote"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EnquiryInternalNote_enquiryId_createdAt_46b42754\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote_enquiryId_createdAt_46b42754\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EnquiryInternalNote_enquiryId_createdAt_46b42754\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EnquiryInternalNote_enquiryId_createdAt_46b42754\"",
+        "sql": "CREATE INDEX \"EnquiryInternalNote_enquiryId_createdAt_46b42754\" ON \"public\".\"EnquiryInternalNote\" (\"enquiryId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EnquiryInternalNote_enquiryId_createdAt_46b42754\" exists on \"EnquiryInternalNote\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EnquiryInternalNote_enquiryId_createdAt_46b42754\"",
+          "i",
+          "I",
+          "\"public\".\"EnquiryInternalNote\"",
+          "btree",
+          "[\"enquiryId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryFollowUp.EnquiryFollowUp_completedByAdminUserId_fkey",
+    "label": "Add foreign key \"EnquiryFollowUp_completedByAdminUserId_fkey\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryFollowUp_completedByAdminUserId_fkey",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryFollowUp_completedByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_completedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryFollowUp_completedByAdminUserId_fkey\" on \"EnquiryFollowUp\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryFollowUp_completedByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryFollowUp\"\nADD CONSTRAINT \"EnquiryFollowUp_completedByAdminUserId_fkey\"\nFOREIGN KEY (\"completedByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryFollowUp_completedByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_completedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\"",
+          "f",
+          "[\"completedByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryFollowUp.EnquiryFollowUp_createdByAdminUserId_fkey",
+    "label": "Add foreign key \"EnquiryFollowUp_createdByAdminUserId_fkey\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryFollowUp_createdByAdminUserId_fkey",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryFollowUp_createdByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryFollowUp_createdByAdminUserId_fkey\" on \"EnquiryFollowUp\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryFollowUp_createdByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryFollowUp\"\nADD CONSTRAINT \"EnquiryFollowUp_createdByAdminUserId_fkey\"\nFOREIGN KEY (\"createdByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryFollowUp_createdByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_createdByAdminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\"",
+          "f",
+          "[\"createdByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryFollowUp.EnquiryFollowUp_enquiryId_fkey",
+    "label": "Add foreign key \"EnquiryFollowUp_enquiryId_fkey\" on \"EnquiryFollowUp\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryFollowUp_enquiryId_fkey",
+        "table": "EnquiryFollowUp"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryFollowUp_enquiryId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryFollowUp_enquiryId_fkey\" on \"EnquiryFollowUp\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryFollowUp_enquiryId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryFollowUp\"\nADD CONSTRAINT \"EnquiryFollowUp_enquiryId_fkey\"\nFOREIGN KEY (\"enquiryId\")\nREFERENCES \"public\".\"Enquiry\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryFollowUp_enquiryId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryFollowUp_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryFollowUp\"",
+          "f",
+          "[\"enquiryId\"]",
+          "\"public\".\"Enquiry\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryInternalNote.EnquiryInternalNote_adminUserId_fkey",
+    "label": "Add foreign key \"EnquiryInternalNote_adminUserId_fkey\" on \"EnquiryInternalNote\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryInternalNote_adminUserId_fkey",
+        "table": "EnquiryInternalNote"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryInternalNote_adminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryInternalNote_adminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryInternalNote\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryInternalNote_adminUserId_fkey\" on \"EnquiryInternalNote\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryInternalNote_adminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryInternalNote\"\nADD CONSTRAINT \"EnquiryInternalNote_adminUserId_fkey\"\nFOREIGN KEY (\"adminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryInternalNote_adminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryInternalNote_adminUserId_fkey",
+          "public",
+          "\"public\".\"EnquiryInternalNote\"",
+          "f",
+          "[\"adminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EnquiryInternalNote.EnquiryInternalNote_enquiryId_fkey",
+    "label": "Add foreign key \"EnquiryInternalNote_enquiryId_fkey\" on \"EnquiryInternalNote\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EnquiryInternalNote_enquiryId_fkey",
+        "table": "EnquiryInternalNote"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EnquiryInternalNote_enquiryId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EnquiryInternalNote_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryInternalNote\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EnquiryInternalNote_enquiryId_fkey\" on \"EnquiryInternalNote\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EnquiryInternalNote_enquiryId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EnquiryInternalNote\"\nADD CONSTRAINT \"EnquiryInternalNote_enquiryId_fkey\"\nFOREIGN KEY (\"enquiryId\")\nREFERENCES \"public\".\"Enquiry\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EnquiryInternalNote_enquiryId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EnquiryInternalNote_enquiryId_fkey",
+          "public",
+          "\"public\".\"EnquiryInternalNote\"",
+          "f",
+          "[\"enquiryId\"]",
+          "\"public\".\"Enquiry\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,557 @@
+[
+  {
+    "id": "table.AdminAuditLog",
+    "label": "Create table \"AdminAuditLog\"",
+    "summary": "Creates table \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AdminAuditLog\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AdminAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AdminAuditLog\"",
+        "sql": "CREATE TABLE \"public\".\"AdminAuditLog\" (\n  \"action\" text NOT NULL,\n  \"adminUserId\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"summary\" text NOT NULL,\n  \"targetId\" text,\n  \"targetType\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"AdminAuditLog_action_check_3727a6df\" CHECK (\"action\" IN ('ADMIN_LOGIN', 'ADMIN_LOGOUT', 'ADMIN_PROFILE_UPDATED', 'ADMIN_PASSWORD_CHANGED', 'CLIENT_UPDATED', 'PROJECT_CREATED', 'PROJECT_UPDATED', 'ENQUIRY_CONVERTED', 'BUSINESS_PROFILE_UPDATED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AdminAuditLog\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AdminAuditLog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.BusinessProfile",
+    "label": "Create table \"BusinessProfile\"",
+    "summary": "Creates table \"BusinessProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "BusinessProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"BusinessProfile\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BusinessProfile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"BusinessProfile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"BusinessProfile\"",
+        "sql": "CREATE TABLE \"public\".\"BusinessProfile\" (\n  \"address\" text,\n  \"businessName\" text NOT NULL,\n  \"contactEmail\" text NOT NULL,\n  \"contactPhone\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"id\" text NOT NULL,\n  \"singletonKey\" text DEFAULT 'DEFAULT' NOT NULL,\n  \"tagline\" text,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  \"updatedByAdminUserId\" text NOT NULL,\n  \"website\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"BusinessProfile_singleton_key_default_85ffb9de\" CHECK (\"singletonKey\" = 'DEFAULT')\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"BusinessProfile\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"BusinessProfile\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"BusinessProfile\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.AdminUser.displayName",
+    "label": "Add column \"displayName\" to \"AdminUser\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "displayName",
+        "table": "AdminUser"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"displayName\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AdminUser",
+          "displayName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"displayName\" on \"AdminUser\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"displayName\"",
+        "sql": "ALTER TABLE \"public\".\"AdminUser\" ADD COLUMN \"displayName\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"displayName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AdminUser",
+          "displayName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"displayName\" on \"AdminUser\""
+        }
+      },
+      {
+        "description": "verify column \"displayName\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "AdminUser",
+          "displayName",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.BusinessProfile.BusinessProfile_singletonKey_key",
+    "label": "Add unique constraint on \"BusinessProfile\" (singletonKey)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "BusinessProfile_singletonKey_key",
+        "table": "BusinessProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"BusinessProfile_singletonKey_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BusinessProfile_singletonKey_key",
+          "public",
+          "\"public\".\"BusinessProfile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"BusinessProfile_singletonKey_key\" on \"BusinessProfile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"BusinessProfile_singletonKey_key\"",
+        "sql": "ALTER TABLE \"public\".\"BusinessProfile\" ADD CONSTRAINT \"BusinessProfile_singletonKey_key\" UNIQUE (\"singletonKey\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"BusinessProfile_singletonKey_key\" exists on (singletonKey)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "BusinessProfile_singletonKey_key",
+          "public",
+          "\"public\".\"BusinessProfile\"",
+          "u",
+          "[\"singletonKey\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminAuditLog.AdminAuditLog_action_createdAt_a6d20b4b",
+    "label": "Create index \"AdminAuditLog_action_createdAt_a6d20b4b\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminAuditLog_action_createdAt_a6d20b4b",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminAuditLog_action_createdAt_a6d20b4b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_action_createdAt_a6d20b4b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminAuditLog_action_createdAt_a6d20b4b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminAuditLog_action_createdAt_a6d20b4b\"",
+        "sql": "CREATE INDEX \"AdminAuditLog_action_createdAt_a6d20b4b\" ON \"public\".\"AdminAuditLog\" (\"action\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminAuditLog_action_createdAt_a6d20b4b\" exists on \"AdminAuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_action_createdAt_a6d20b4b\"",
+          "i",
+          "I",
+          "\"public\".\"AdminAuditLog\"",
+          "btree",
+          "[\"action\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminAuditLog.AdminAuditLog_adminUserId_createdAt_ffd56a6d",
+    "label": "Create index \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminAuditLog_adminUserId_createdAt_ffd56a6d",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_adminUserId_createdAt_ffd56a6d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\"",
+        "sql": "CREATE INDEX \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\" ON \"public\".\"AdminAuditLog\" (\"adminUserId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminAuditLog_adminUserId_createdAt_ffd56a6d\" exists on \"AdminAuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_adminUserId_createdAt_ffd56a6d\"",
+          "i",
+          "I",
+          "\"public\".\"AdminAuditLog\"",
+          "btree",
+          "[\"adminUserId\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminAuditLog.AdminAuditLog_createdAt_9575dbd7",
+    "label": "Create index \"AdminAuditLog_createdAt_9575dbd7\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminAuditLog_createdAt_9575dbd7",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminAuditLog_createdAt_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_createdAt_9575dbd7\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminAuditLog_createdAt_9575dbd7\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminAuditLog_createdAt_9575dbd7\"",
+        "sql": "CREATE INDEX \"AdminAuditLog_createdAt_9575dbd7\" ON \"public\".\"AdminAuditLog\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminAuditLog_createdAt_9575dbd7\" exists on \"AdminAuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_createdAt_9575dbd7\"",
+          "i",
+          "I",
+          "\"public\".\"AdminAuditLog\"",
+          "btree",
+          "[\"createdAt\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminAuditLog.AdminAuditLog_targetType_createdAt_b1555ac0",
+    "label": "Create index \"AdminAuditLog_targetType_createdAt_b1555ac0\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminAuditLog_targetType_createdAt_b1555ac0",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminAuditLog_targetType_createdAt_b1555ac0\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_targetType_createdAt_b1555ac0\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AdminAuditLog_targetType_createdAt_b1555ac0\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminAuditLog_targetType_createdAt_b1555ac0\"",
+        "sql": "CREATE INDEX \"AdminAuditLog_targetType_createdAt_b1555ac0\" ON \"public\".\"AdminAuditLog\" (\"targetType\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminAuditLog_targetType_createdAt_b1555ac0\" exists on \"AdminAuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AdminAuditLog_targetType_createdAt_b1555ac0\"",
+          "i",
+          "I",
+          "\"public\".\"AdminAuditLog\"",
+          "btree",
+          "[\"targetType\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.BusinessProfile.BusinessProfile_updatedByAdminUserId_0a4318fb",
+    "label": "Create index \"BusinessProfile_updatedByAdminUserId_0a4318fb\" on \"BusinessProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "BusinessProfile_updatedByAdminUserId_0a4318fb",
+        "table": "BusinessProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"BusinessProfile_updatedByAdminUserId_0a4318fb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BusinessProfile_updatedByAdminUserId_0a4318fb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"BusinessProfile_updatedByAdminUserId_0a4318fb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"BusinessProfile_updatedByAdminUserId_0a4318fb\"",
+        "sql": "CREATE INDEX \"BusinessProfile_updatedByAdminUserId_0a4318fb\" ON \"public\".\"BusinessProfile\" (\"updatedByAdminUserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"BusinessProfile_updatedByAdminUserId_0a4318fb\" exists on \"BusinessProfile\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"BusinessProfile_updatedByAdminUserId_0a4318fb\"",
+          "i",
+          "I",
+          "\"public\".\"BusinessProfile\"",
+          "btree",
+          "[\"updatedByAdminUserId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.AdminAuditLog.AdminAuditLog_adminUserId_fkey",
+    "label": "Add foreign key \"AdminAuditLog_adminUserId_fkey\" on \"AdminAuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "AdminAuditLog_adminUserId_fkey",
+        "table": "AdminAuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"AdminAuditLog_adminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminAuditLog_adminUserId_fkey",
+          "public",
+          "\"public\".\"AdminAuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"AdminAuditLog_adminUserId_fkey\" on \"AdminAuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"AdminAuditLog_adminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"AdminAuditLog\"\nADD CONSTRAINT \"AdminAuditLog_adminUserId_fkey\"\nFOREIGN KEY (\"adminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"AdminAuditLog_adminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "AdminAuditLog_adminUserId_fkey",
+          "public",
+          "\"public\".\"AdminAuditLog\"",
+          "f",
+          "[\"adminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BusinessProfile.BusinessProfile_updatedByAdminUserId_fkey",
+    "label": "Add foreign key \"BusinessProfile_updatedByAdminUserId_fkey\" on \"BusinessProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BusinessProfile_updatedByAdminUserId_fkey",
+        "table": "BusinessProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BusinessProfile_updatedByAdminUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BusinessProfile_updatedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"BusinessProfile\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BusinessProfile_updatedByAdminUserId_fkey\" on \"BusinessProfile\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BusinessProfile_updatedByAdminUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BusinessProfile\"\nADD CONSTRAINT \"BusinessProfile_updatedByAdminUserId_fkey\"\nFOREIGN KEY (\"updatedByAdminUserId\")\nREFERENCES \"public\".\"AdminUser\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BusinessProfile_updatedByAdminUserId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BusinessProfile_updatedByAdminUserId_fkey",
+          "public",
+          "\"public\".\"BusinessProfile\"",
+          "f",
+          "[\"updatedByAdminUserId\"]",
+          "\"public\".\"AdminUser\"",
+          "[\"id\"]",
+          "r",
+          "a"
+        ]
+      }
+    ]
+  }
+]

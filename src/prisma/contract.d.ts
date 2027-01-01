@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c4ef01af6fcf589a5064e1f31eab03dd0db879200a94ba54757b274cb5747341'>;
+  StorageHashBase<'4ae1b860d4f25642f9794ac5fbcc2651fd9b879e484007522cf0246e16b1d0c1'>;
 export type ExecutionHash =
-  ExecutionHashBase<'7680a65827ef7223e982a08f60abe4cf1b7bc75048798ab9c710af80076b2f4f'>;
+  ExecutionHashBase<'080c0698482cf698d6db79bf2cca57c8e428df9e9c56f73c0d80103b2d478ba3'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -293,12 +293,106 @@ type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 type FieldTypeOverrides = {
   readonly public: {
     readonly models: {
+      readonly AdminAuditLog: {
+        readonly action: {
+          readonly output:
+            | 'ADMIN_LOGIN'
+            | 'ADMIN_LOGOUT'
+            | 'ADMIN_PROFILE_UPDATED'
+            | 'ADMIN_PASSWORD_CHANGED'
+            | 'CLIENT_UPDATED'
+            | 'CLIENT_PORTAL_ACCESS_PROVISIONED'
+            | 'CLIENT_PORTAL_ACCESS_UPDATED'
+            | 'PROJECT_CREATED'
+            | 'PROJECT_UPDATED'
+            | 'MILESTONE_CREATED'
+            | 'MILESTONE_UPDATED'
+            | 'DELIVERABLE_CREATED'
+            | 'DELIVERABLE_UPDATED'
+            | 'REVISION_REQUEST_UPDATED'
+            | 'ENQUIRY_CONVERTED'
+            | 'BUSINESS_PROFILE_UPDATED';
+          readonly input:
+            | 'ADMIN_LOGIN'
+            | 'ADMIN_LOGOUT'
+            | 'ADMIN_PROFILE_UPDATED'
+            | 'ADMIN_PASSWORD_CHANGED'
+            | 'CLIENT_UPDATED'
+            | 'CLIENT_PORTAL_ACCESS_PROVISIONED'
+            | 'CLIENT_PORTAL_ACCESS_UPDATED'
+            | 'PROJECT_CREATED'
+            | 'PROJECT_UPDATED'
+            | 'MILESTONE_CREATED'
+            | 'MILESTONE_UPDATED'
+            | 'DELIVERABLE_CREATED'
+            | 'DELIVERABLE_UPDATED'
+            | 'REVISION_REQUEST_UPDATED'
+            | 'ENQUIRY_CONVERTED'
+            | 'BUSINESS_PROFILE_UPDATED';
+        };
+      };
+      readonly ClientAuditLog: {
+        readonly action: {
+          readonly output:
+            | 'PORTAL_LOGIN'
+            | 'PORTAL_LOGOUT'
+            | 'PORTAL_PASSWORD_CHANGED'
+            | 'PORTAL_PROFILE_UPDATED'
+            | 'DELIVERABLE_APPROVED'
+            | 'REVISION_REQUEST_SUBMITTED';
+          readonly input:
+            | 'PORTAL_LOGIN'
+            | 'PORTAL_LOGOUT'
+            | 'PORTAL_PASSWORD_CHANGED'
+            | 'PORTAL_PROFILE_UPDATED'
+            | 'DELIVERABLE_APPROVED'
+            | 'REVISION_REQUEST_SUBMITTED';
+        };
+      };
+      readonly DeliverableRevisionRequest: {
+        readonly status: {
+          readonly output: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DECLINED';
+          readonly input: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DECLINED';
+        };
+      };
       readonly Enquiry: {
         readonly status: {
           readonly output:
             'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
           readonly input:
             'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+        };
+      };
+      readonly EnquiryStatusChange: {
+        readonly newStatus: {
+          readonly output:
+            'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+          readonly input:
+            'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+        };
+        readonly previousStatus: {
+          readonly output:
+            'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+          readonly input:
+            'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+        };
+      };
+      readonly Project: {
+        readonly status: {
+          readonly output: 'PLANNED' | 'IN_PROGRESS' | 'ON_HOLD' | 'COMPLETED' | 'CANCELLED';
+          readonly input: 'PLANNED' | 'IN_PROGRESS' | 'ON_HOLD' | 'COMPLETED' | 'CANCELLED';
+        };
+      };
+      readonly ProjectDeliverable: {
+        readonly reviewStatus: {
+          readonly output: 'PENDING_REVIEW' | 'APPROVED' | 'REVISION_REQUESTED';
+          readonly input: 'PENDING_REVIEW' | 'APPROVED' | 'REVISION_REQUESTED';
+        };
+      };
+      readonly ProjectMilestone: {
+        readonly status: {
+          readonly output: 'PLANNED' | 'IN_PROGRESS' | 'COMPLETED' | 'BLOCKED';
+          readonly input: 'PLANNED' | 'IN_PROGRESS' | 'COMPLETED' | 'BLOCKED';
         };
       };
     };
@@ -322,12 +416,106 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly public: {
+    readonly AdminAuditLog: {
+      readonly action: {
+        readonly output:
+          | 'ADMIN_LOGIN'
+          | 'ADMIN_LOGOUT'
+          | 'ADMIN_PROFILE_UPDATED'
+          | 'ADMIN_PASSWORD_CHANGED'
+          | 'CLIENT_UPDATED'
+          | 'CLIENT_PORTAL_ACCESS_PROVISIONED'
+          | 'CLIENT_PORTAL_ACCESS_UPDATED'
+          | 'PROJECT_CREATED'
+          | 'PROJECT_UPDATED'
+          | 'MILESTONE_CREATED'
+          | 'MILESTONE_UPDATED'
+          | 'DELIVERABLE_CREATED'
+          | 'DELIVERABLE_UPDATED'
+          | 'REVISION_REQUEST_UPDATED'
+          | 'ENQUIRY_CONVERTED'
+          | 'BUSINESS_PROFILE_UPDATED';
+        readonly input:
+          | 'ADMIN_LOGIN'
+          | 'ADMIN_LOGOUT'
+          | 'ADMIN_PROFILE_UPDATED'
+          | 'ADMIN_PASSWORD_CHANGED'
+          | 'CLIENT_UPDATED'
+          | 'CLIENT_PORTAL_ACCESS_PROVISIONED'
+          | 'CLIENT_PORTAL_ACCESS_UPDATED'
+          | 'PROJECT_CREATED'
+          | 'PROJECT_UPDATED'
+          | 'MILESTONE_CREATED'
+          | 'MILESTONE_UPDATED'
+          | 'DELIVERABLE_CREATED'
+          | 'DELIVERABLE_UPDATED'
+          | 'REVISION_REQUEST_UPDATED'
+          | 'ENQUIRY_CONVERTED'
+          | 'BUSINESS_PROFILE_UPDATED';
+      };
+    };
+    readonly ClientAuditLog: {
+      readonly action: {
+        readonly output:
+          | 'PORTAL_LOGIN'
+          | 'PORTAL_LOGOUT'
+          | 'PORTAL_PASSWORD_CHANGED'
+          | 'PORTAL_PROFILE_UPDATED'
+          | 'DELIVERABLE_APPROVED'
+          | 'REVISION_REQUEST_SUBMITTED';
+        readonly input:
+          | 'PORTAL_LOGIN'
+          | 'PORTAL_LOGOUT'
+          | 'PORTAL_PASSWORD_CHANGED'
+          | 'PORTAL_PROFILE_UPDATED'
+          | 'DELIVERABLE_APPROVED'
+          | 'REVISION_REQUEST_SUBMITTED';
+      };
+    };
+    readonly DeliverableRevisionRequest: {
+      readonly status: {
+        readonly output: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DECLINED';
+        readonly input: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DECLINED';
+      };
+    };
     readonly Enquiry: {
       readonly status: {
         readonly output:
           'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
         readonly input:
           'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+      };
+    };
+    readonly EnquiryStatusChange: {
+      readonly newStatus: {
+        readonly output:
+          'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+        readonly input:
+          'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+      };
+      readonly previousStatus: {
+        readonly output:
+          'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+        readonly input:
+          'NEW' | 'CONTACTED' | 'IN_DISCUSSION' | 'PROPOSAL_SENT' | 'CONVERTED' | 'REJECTED';
+      };
+    };
+    readonly Project: {
+      readonly status: {
+        readonly output: 'PLANNED' | 'IN_PROGRESS' | 'ON_HOLD' | 'COMPLETED' | 'CANCELLED';
+        readonly input: 'PLANNED' | 'IN_PROGRESS' | 'ON_HOLD' | 'COMPLETED' | 'CANCELLED';
+      };
+    };
+    readonly ProjectDeliverable: {
+      readonly reviewStatus: {
+        readonly output: 'PENDING_REVIEW' | 'APPROVED' | 'REVISION_REQUESTED';
+        readonly input: 'PENDING_REVIEW' | 'APPROVED' | 'REVISION_REQUESTED';
+      };
+    };
+    readonly ProjectMilestone: {
+      readonly status: {
+        readonly output: 'PLANNED' | 'IN_PROGRESS' | 'COMPLETED' | 'BLOCKED';
+        readonly input: 'PLANNED' | 'IN_PROGRESS' | 'COMPLETED' | 'BLOCKED';
       };
     };
   };
@@ -348,6 +536,176 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_AdminAuditLog = {
+    action: FieldOutputTypes['public']['AdminAuditLog']['action'];
+    adminUserId: FieldOutputTypes['public']['AdminAuditLog']['adminUserId'];
+    createdAt: FieldOutputTypes['public']['AdminAuditLog']['createdAt'];
+    id: FieldOutputTypes['public']['AdminAuditLog']['id'];
+    summary: FieldOutputTypes['public']['AdminAuditLog']['summary'];
+    targetId: FieldOutputTypes['public']['AdminAuditLog']['targetId'];
+    targetType: FieldOutputTypes['public']['AdminAuditLog']['targetType'];
+    adminUser: public_AdminUser;
+    readonly [RelationKeys]?: 'adminUser';
+  };
+  export type public_AdminSession = {
+    adminUserId: FieldOutputTypes['public']['AdminSession']['adminUserId'];
+    createdAt: FieldOutputTypes['public']['AdminSession']['createdAt'];
+    expiresAt: FieldOutputTypes['public']['AdminSession']['expiresAt'];
+    id: FieldOutputTypes['public']['AdminSession']['id'];
+    revokedAt: FieldOutputTypes['public']['AdminSession']['revokedAt'];
+    tokenHash: FieldOutputTypes['public']['AdminSession']['tokenHash'];
+    adminUser: public_AdminUser;
+    readonly [RelationKeys]?: 'adminUser';
+  };
+  export type public_AdminUser = {
+    createdAt: FieldOutputTypes['public']['AdminUser']['createdAt'];
+    displayName: FieldOutputTypes['public']['AdminUser']['displayName'];
+    email: FieldOutputTypes['public']['AdminUser']['email'];
+    id: FieldOutputTypes['public']['AdminUser']['id'];
+    isActive: FieldOutputTypes['public']['AdminUser']['isActive'];
+    passwordHash: FieldOutputTypes['public']['AdminUser']['passwordHash'];
+    updatedAt: FieldOutputTypes['public']['AdminUser']['updatedAt'];
+    auditLogs: public_AdminAuditLog[];
+    completedFollowUps: public_EnquiryFollowUp[];
+    createdClientUsers: public_ClientUser[];
+    createdClients: public_Client[];
+    createdDeliverables: public_ProjectDeliverable[];
+    createdFollowUps: public_EnquiryFollowUp[];
+    createdMilestones: public_ProjectMilestone[];
+    createdProjects: public_Project[];
+    internalNotes: public_EnquiryInternalNote[];
+    reviewedRevisions: public_DeliverableRevisionRequest[];
+    sessions: public_AdminSession[];
+    statusChanges: public_EnquiryStatusChange[];
+    updatedBusinessProfiles: public_BusinessProfile[];
+    readonly [RelationKeys]?:
+      | 'auditLogs'
+      | 'completedFollowUps'
+      | 'createdClientUsers'
+      | 'createdClients'
+      | 'createdDeliverables'
+      | 'createdFollowUps'
+      | 'createdMilestones'
+      | 'createdProjects'
+      | 'internalNotes'
+      | 'reviewedRevisions'
+      | 'sessions'
+      | 'statusChanges'
+      | 'updatedBusinessProfiles';
+  };
+  export type public_BusinessProfile = {
+    address: FieldOutputTypes['public']['BusinessProfile']['address'];
+    businessName: FieldOutputTypes['public']['BusinessProfile']['businessName'];
+    contactEmail: FieldOutputTypes['public']['BusinessProfile']['contactEmail'];
+    contactPhone: FieldOutputTypes['public']['BusinessProfile']['contactPhone'];
+    createdAt: FieldOutputTypes['public']['BusinessProfile']['createdAt'];
+    description: FieldOutputTypes['public']['BusinessProfile']['description'];
+    id: FieldOutputTypes['public']['BusinessProfile']['id'];
+    singletonKey: FieldOutputTypes['public']['BusinessProfile']['singletonKey'];
+    tagline: FieldOutputTypes['public']['BusinessProfile']['tagline'];
+    updatedAt: FieldOutputTypes['public']['BusinessProfile']['updatedAt'];
+    updatedByAdminUserId: FieldOutputTypes['public']['BusinessProfile']['updatedByAdminUserId'];
+    website: FieldOutputTypes['public']['BusinessProfile']['website'];
+    updatedByAdmin: public_AdminUser;
+    readonly [RelationKeys]?: 'updatedByAdmin';
+  };
+  export type public_Client = {
+    clientNumber: FieldOutputTypes['public']['Client']['clientNumber'];
+    createdAt: FieldOutputTypes['public']['Client']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['Client']['createdByAdminUserId'];
+    email: FieldOutputTypes['public']['Client']['email'];
+    id: FieldOutputTypes['public']['Client']['id'];
+    name: FieldOutputTypes['public']['Client']['name'];
+    phone: FieldOutputTypes['public']['Client']['phone'];
+    primaryContactName: FieldOutputTypes['public']['Client']['primaryContactName'];
+    sourceEnquiryId: FieldOutputTypes['public']['Client']['sourceEnquiryId'];
+    updatedAt: FieldOutputTypes['public']['Client']['updatedAt'];
+    website: FieldOutputTypes['public']['Client']['website'];
+    createdByAdmin: public_AdminUser;
+    deliverables: public_ProjectDeliverable[];
+    portalAuditLogs: public_ClientAuditLog[];
+    portalUser: public_ClientUser | null;
+    projects: public_Project[];
+    revisionRequests: public_DeliverableRevisionRequest[];
+    sourceEnquiry: public_Enquiry | null;
+    readonly [RelationKeys]?:
+      | 'createdByAdmin'
+      | 'deliverables'
+      | 'portalAuditLogs'
+      | 'portalUser'
+      | 'projects'
+      | 'revisionRequests'
+      | 'sourceEnquiry';
+  };
+  export type public_ClientAuditLog = {
+    action: FieldOutputTypes['public']['ClientAuditLog']['action'];
+    clientId: FieldOutputTypes['public']['ClientAuditLog']['clientId'];
+    clientUserId: FieldOutputTypes['public']['ClientAuditLog']['clientUserId'];
+    createdAt: FieldOutputTypes['public']['ClientAuditLog']['createdAt'];
+    id: FieldOutputTypes['public']['ClientAuditLog']['id'];
+    summary: FieldOutputTypes['public']['ClientAuditLog']['summary'];
+    targetId: FieldOutputTypes['public']['ClientAuditLog']['targetId'];
+    targetType: FieldOutputTypes['public']['ClientAuditLog']['targetType'];
+    client: public_Client;
+    clientUser: public_ClientUser;
+    readonly [RelationKeys]?: 'client' | 'clientUser';
+  };
+  export type public_ClientSession = {
+    clientUserId: FieldOutputTypes['public']['ClientSession']['clientUserId'];
+    createdAt: FieldOutputTypes['public']['ClientSession']['createdAt'];
+    expiresAt: FieldOutputTypes['public']['ClientSession']['expiresAt'];
+    id: FieldOutputTypes['public']['ClientSession']['id'];
+    revokedAt: FieldOutputTypes['public']['ClientSession']['revokedAt'];
+    tokenHash: FieldOutputTypes['public']['ClientSession']['tokenHash'];
+    clientUser: public_ClientUser;
+    readonly [RelationKeys]?: 'clientUser';
+  };
+  export type public_ClientUser = {
+    clientId: FieldOutputTypes['public']['ClientUser']['clientId'];
+    createdAt: FieldOutputTypes['public']['ClientUser']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['ClientUser']['createdByAdminUserId'];
+    displayName: FieldOutputTypes['public']['ClientUser']['displayName'];
+    email: FieldOutputTypes['public']['ClientUser']['email'];
+    id: FieldOutputTypes['public']['ClientUser']['id'];
+    isActive: FieldOutputTypes['public']['ClientUser']['isActive'];
+    lastLoginAt: FieldOutputTypes['public']['ClientUser']['lastLoginAt'];
+    passwordHash: FieldOutputTypes['public']['ClientUser']['passwordHash'];
+    updatedAt: FieldOutputTypes['public']['ClientUser']['updatedAt'];
+    auditLogs: public_ClientAuditLog[];
+    client: public_Client;
+    createdByAdmin: public_AdminUser;
+    reviewedDeliverables: public_ProjectDeliverable[];
+    revisionRequests: public_DeliverableRevisionRequest[];
+    sessions: public_ClientSession[];
+    readonly [RelationKeys]?:
+      | 'auditLogs'
+      | 'client'
+      | 'createdByAdmin'
+      | 'reviewedDeliverables'
+      | 'revisionRequests'
+      | 'sessions';
+  };
+  export type public_DeliverableRevisionRequest = {
+    adminResponse: FieldOutputTypes['public']['DeliverableRevisionRequest']['adminResponse'];
+    clientId: FieldOutputTypes['public']['DeliverableRevisionRequest']['clientId'];
+    clientUserId: FieldOutputTypes['public']['DeliverableRevisionRequest']['clientUserId'];
+    createdAt: FieldOutputTypes['public']['DeliverableRevisionRequest']['createdAt'];
+    deliverableId: FieldOutputTypes['public']['DeliverableRevisionRequest']['deliverableId'];
+    description: FieldOutputTypes['public']['DeliverableRevisionRequest']['description'];
+    id: FieldOutputTypes['public']['DeliverableRevisionRequest']['id'];
+    projectId: FieldOutputTypes['public']['DeliverableRevisionRequest']['projectId'];
+    resolvedAt: FieldOutputTypes['public']['DeliverableRevisionRequest']['resolvedAt'];
+    reviewedByAdminUserId: FieldOutputTypes['public']['DeliverableRevisionRequest']['reviewedByAdminUserId'];
+    status: FieldOutputTypes['public']['DeliverableRevisionRequest']['status'];
+    updatedAt: FieldOutputTypes['public']['DeliverableRevisionRequest']['updatedAt'];
+    client: public_Client;
+    clientUser: public_ClientUser;
+    deliverable: public_ProjectDeliverable;
+    project: public_Project;
+    reviewedByAdmin: public_AdminUser | null;
+    readonly [RelationKeys]?:
+      'client' | 'clientUser' | 'deliverable' | 'project' | 'reviewedByAdmin';
+  };
   export type public_Enquiry = {
     additionalRequirements: FieldOutputTypes['public']['Enquiry']['additionalRequirements'];
     budget: FieldOutputTypes['public']['Enquiry']['budget'];
@@ -366,13 +724,142 @@ export namespace Models {
     status: FieldOutputTypes['public']['Enquiry']['status'];
     timeline: FieldOutputTypes['public']['Enquiry']['timeline'];
     updatedAt: FieldOutputTypes['public']['Enquiry']['updatedAt'];
-    readonly [RelationKeys]?: never;
+    client: public_Client | null;
+    followUps: public_EnquiryFollowUp[];
+    internalNotes: public_EnquiryInternalNote[];
+    statusChanges: public_EnquiryStatusChange[];
+    readonly [RelationKeys]?: 'client' | 'followUps' | 'internalNotes' | 'statusChanges';
+  };
+  export type public_EnquiryFollowUp = {
+    completedAt: FieldOutputTypes['public']['EnquiryFollowUp']['completedAt'];
+    completedByAdminUserId: FieldOutputTypes['public']['EnquiryFollowUp']['completedByAdminUserId'];
+    createdAt: FieldOutputTypes['public']['EnquiryFollowUp']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['EnquiryFollowUp']['createdByAdminUserId'];
+    enquiryId: FieldOutputTypes['public']['EnquiryFollowUp']['enquiryId'];
+    id: FieldOutputTypes['public']['EnquiryFollowUp']['id'];
+    scheduledFor: FieldOutputTypes['public']['EnquiryFollowUp']['scheduledFor'];
+    completedByAdmin: public_AdminUser | null;
+    createdByAdmin: public_AdminUser;
+    enquiry: public_Enquiry;
+    readonly [RelationKeys]?: 'completedByAdmin' | 'createdByAdmin' | 'enquiry';
+  };
+  export type public_EnquiryInternalNote = {
+    adminUserId: FieldOutputTypes['public']['EnquiryInternalNote']['adminUserId'];
+    body: FieldOutputTypes['public']['EnquiryInternalNote']['body'];
+    createdAt: FieldOutputTypes['public']['EnquiryInternalNote']['createdAt'];
+    enquiryId: FieldOutputTypes['public']['EnquiryInternalNote']['enquiryId'];
+    id: FieldOutputTypes['public']['EnquiryInternalNote']['id'];
+    adminUser: public_AdminUser;
+    enquiry: public_Enquiry;
+    readonly [RelationKeys]?: 'adminUser' | 'enquiry';
+  };
+  export type public_EnquiryStatusChange = {
+    adminUserId: FieldOutputTypes['public']['EnquiryStatusChange']['adminUserId'];
+    changedAt: FieldOutputTypes['public']['EnquiryStatusChange']['changedAt'];
+    enquiryId: FieldOutputTypes['public']['EnquiryStatusChange']['enquiryId'];
+    id: FieldOutputTypes['public']['EnquiryStatusChange']['id'];
+    newStatus: FieldOutputTypes['public']['EnquiryStatusChange']['newStatus'];
+    previousStatus: FieldOutputTypes['public']['EnquiryStatusChange']['previousStatus'];
+    adminUser: public_AdminUser;
+    enquiry: public_Enquiry;
+    readonly [RelationKeys]?: 'adminUser' | 'enquiry';
+  };
+  export type public_Project = {
+    budgetAmount: FieldOutputTypes['public']['Project']['budgetAmount'];
+    clientId: FieldOutputTypes['public']['Project']['clientId'];
+    createdAt: FieldOutputTypes['public']['Project']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['Project']['createdByAdminUserId'];
+    currencyCode: FieldOutputTypes['public']['Project']['currencyCode'];
+    description: FieldOutputTypes['public']['Project']['description'];
+    id: FieldOutputTypes['public']['Project']['id'];
+    progress: FieldOutputTypes['public']['Project']['progress'];
+    projectNumber: FieldOutputTypes['public']['Project']['projectNumber'];
+    startDate: FieldOutputTypes['public']['Project']['startDate'];
+    status: FieldOutputTypes['public']['Project']['status'];
+    targetDate: FieldOutputTypes['public']['Project']['targetDate'];
+    title: FieldOutputTypes['public']['Project']['title'];
+    updatedAt: FieldOutputTypes['public']['Project']['updatedAt'];
+    client: public_Client;
+    createdByAdmin: public_AdminUser;
+    deliverables: public_ProjectDeliverable[];
+    milestones: public_ProjectMilestone[];
+    revisionRequests: public_DeliverableRevisionRequest[];
+    readonly [RelationKeys]?:
+      'client' | 'createdByAdmin' | 'deliverables' | 'milestones' | 'revisionRequests';
+  };
+  export type public_ProjectDeliverable = {
+    byteSize: FieldOutputTypes['public']['ProjectDeliverable']['byteSize'];
+    clientId: FieldOutputTypes['public']['ProjectDeliverable']['clientId'];
+    createdAt: FieldOutputTypes['public']['ProjectDeliverable']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['ProjectDeliverable']['createdByAdminUserId'];
+    deliverableKey: FieldOutputTypes['public']['ProjectDeliverable']['deliverableKey'];
+    description: FieldOutputTypes['public']['ProjectDeliverable']['description'];
+    id: FieldOutputTypes['public']['ProjectDeliverable']['id'];
+    milestoneId: FieldOutputTypes['public']['ProjectDeliverable']['milestoneId'];
+    mimeType: FieldOutputTypes['public']['ProjectDeliverable']['mimeType'];
+    originalFileName: FieldOutputTypes['public']['ProjectDeliverable']['originalFileName'];
+    projectId: FieldOutputTypes['public']['ProjectDeliverable']['projectId'];
+    reviewStatus: FieldOutputTypes['public']['ProjectDeliverable']['reviewStatus'];
+    reviewedAt: FieldOutputTypes['public']['ProjectDeliverable']['reviewedAt'];
+    reviewedByClientUserId: FieldOutputTypes['public']['ProjectDeliverable']['reviewedByClientUserId'];
+    sha256Checksum: FieldOutputTypes['public']['ProjectDeliverable']['sha256Checksum'];
+    storageKey: FieldOutputTypes['public']['ProjectDeliverable']['storageKey'];
+    title: FieldOutputTypes['public']['ProjectDeliverable']['title'];
+    updatedAt: FieldOutputTypes['public']['ProjectDeliverable']['updatedAt'];
+    version: FieldOutputTypes['public']['ProjectDeliverable']['version'];
+    client: public_Client;
+    createdByAdmin: public_AdminUser;
+    milestone: public_ProjectMilestone | null;
+    project: public_Project;
+    reviewedByClient: public_ClientUser | null;
+    revisionRequests: public_DeliverableRevisionRequest[];
+    readonly [RelationKeys]?:
+      | 'client'
+      | 'createdByAdmin'
+      | 'milestone'
+      | 'project'
+      | 'reviewedByClient'
+      | 'revisionRequests';
+  };
+  export type public_ProjectMilestone = {
+    completedAt: FieldOutputTypes['public']['ProjectMilestone']['completedAt'];
+    createdAt: FieldOutputTypes['public']['ProjectMilestone']['createdAt'];
+    createdByAdminUserId: FieldOutputTypes['public']['ProjectMilestone']['createdByAdminUserId'];
+    description: FieldOutputTypes['public']['ProjectMilestone']['description'];
+    dueDate: FieldOutputTypes['public']['ProjectMilestone']['dueDate'];
+    id: FieldOutputTypes['public']['ProjectMilestone']['id'];
+    progress: FieldOutputTypes['public']['ProjectMilestone']['progress'];
+    projectId: FieldOutputTypes['public']['ProjectMilestone']['projectId'];
+    sortOrder: FieldOutputTypes['public']['ProjectMilestone']['sortOrder'];
+    startDate: FieldOutputTypes['public']['ProjectMilestone']['startDate'];
+    status: FieldOutputTypes['public']['ProjectMilestone']['status'];
+    title: FieldOutputTypes['public']['ProjectMilestone']['title'];
+    updatedAt: FieldOutputTypes['public']['ProjectMilestone']['updatedAt'];
+    createdByAdmin: public_AdminUser;
+    deliverables: public_ProjectDeliverable[];
+    project: public_Project;
+    readonly [RelationKeys]?: 'createdByAdmin' | 'deliverables' | 'project';
   };
 }
 
 export declare const models: {
   public: {
+    AdminAuditLog: Models.public_AdminAuditLog;
+    AdminSession: Models.public_AdminSession;
+    AdminUser: Models.public_AdminUser;
+    BusinessProfile: Models.public_BusinessProfile;
+    Client: Models.public_Client;
+    ClientAuditLog: Models.public_ClientAuditLog;
+    ClientSession: Models.public_ClientSession;
+    ClientUser: Models.public_ClientUser;
+    DeliverableRevisionRequest: Models.public_DeliverableRevisionRequest;
     Enquiry: Models.public_Enquiry;
+    EnquiryFollowUp: Models.public_EnquiryFollowUp;
+    EnquiryInternalNote: Models.public_EnquiryInternalNote;
+    EnquiryStatusChange: Models.public_EnquiryStatusChange;
+    Project: Models.public_Project;
+    ProjectDeliverable: Models.public_ProjectDeliverable;
+    ProjectMilestone: Models.public_ProjectMilestone;
   };
 };
 
@@ -394,6 +881,950 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly AdminAuditLog: {
+              columns: {
+                readonly action: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly adminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly summary: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly targetId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly targetType: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'AdminAuditLog_action_createdAt_a6d20b4b';
+                  readonly prefix: 'AdminAuditLog_action_createdAt';
+                  readonly columns: readonly ['action', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AdminAuditLog_adminUserId_createdAt_ffd56a6d';
+                  readonly prefix: 'AdminAuditLog_adminUserId_createdAt';
+                  readonly columns: readonly ['adminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AdminAuditLog_createdAt_9575dbd7';
+                  readonly prefix: 'AdminAuditLog_createdAt';
+                  readonly columns: readonly ['createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AdminAuditLog_targetType_createdAt_b1555ac0';
+                  readonly prefix: 'AdminAuditLog_targetType_createdAt';
+                  readonly columns: readonly ['targetType', 'createdAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminAuditLog';
+                    readonly columns: readonly ['adminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly AdminSession: {
+              columns: {
+                readonly adminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly expiresAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly revokedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly tokenHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['tokenHash'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'AdminSession_adminUserId_expiresAt_707e5a27';
+                  readonly prefix: 'AdminSession_adminUserId_expiresAt';
+                  readonly columns: readonly ['adminUserId', 'expiresAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AdminSession_expiresAt_idx_6b6b8c10';
+                  readonly prefix: 'AdminSession_expiresAt_idx';
+                  readonly columns: readonly ['expiresAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminSession';
+                    readonly columns: readonly ['adminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly AdminUser: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly displayName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isActive: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly passwordHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['email'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly BusinessProfile: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly businessName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly contactEmail: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly contactPhone: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly singletonKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'DEFAULT'>;
+                  };
+                  readonly many: false;
+                };
+                readonly tagline: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly updatedByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly website: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['singletonKey'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'BusinessProfile_updatedByAdminUserId_0a4318fb';
+                  readonly prefix: 'BusinessProfile_updatedByAdminUserId';
+                  readonly columns: readonly ['updatedByAdminUserId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'BusinessProfile';
+                    readonly columns: readonly ['updatedByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Client: {
+              columns: {
+                readonly clientNumber: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly phone: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly primaryContactName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sourceEnquiryId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly website: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['clientNumber'] },
+                { readonly columns: readonly ['sourceEnquiryId'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'Client_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'Client_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Client_email_idx_46df9cad';
+                  readonly prefix: 'Client_email_idx';
+                  readonly columns: readonly ['email'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['sourceEnquiryId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Enquiry';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ClientAuditLog: {
+              columns: {
+                readonly action: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly clientUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly summary: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly targetId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly targetType: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ClientAuditLog_action_createdAt_a6d20b4b';
+                  readonly prefix: 'ClientAuditLog_action_createdAt';
+                  readonly columns: readonly ['action', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ClientAuditLog_clientId_createdAt_99c37b02';
+                  readonly prefix: 'ClientAuditLog_clientId_createdAt';
+                  readonly columns: readonly ['clientId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ClientAuditLog_clientUserId_createdAt_cd534c8e';
+                  readonly prefix: 'ClientAuditLog_clientUserId_createdAt';
+                  readonly columns: readonly ['clientUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ClientAuditLog_createdAt_9575dbd7';
+                  readonly prefix: 'ClientAuditLog_createdAt';
+                  readonly columns: readonly ['createdAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientAuditLog';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientAuditLog';
+                    readonly columns: readonly ['clientUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ClientSession: {
+              columns: {
+                readonly clientUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly expiresAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly revokedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly tokenHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['tokenHash'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'ClientSession_clientUserId_expiresAt_c6653a65';
+                  readonly prefix: 'ClientSession_clientUserId_expiresAt';
+                  readonly columns: readonly ['clientUserId', 'expiresAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ClientSession_expiresAt_idx_6b6b8c10';
+                  readonly prefix: 'ClientSession_expiresAt_idx';
+                  readonly columns: readonly ['expiresAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientSession';
+                    readonly columns: readonly ['clientUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ClientUser: {
+              columns: {
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly displayName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isActive: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly lastLoginAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly passwordHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['clientId'] },
+                { readonly columns: readonly ['email'] },
+                { readonly columns: readonly ['id', 'clientId'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'ClientUser_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'ClientUser_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ClientUser_isActive_createdAt_e8525251';
+                  readonly prefix: 'ClientUser_isActive_createdAt';
+                  readonly columns: readonly ['isActive', 'createdAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly DeliverableRevisionRequest: {
+              columns: {
+                readonly adminResponse: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly clientUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly deliverableId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly projectId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly resolvedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly reviewedByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'OPEN'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'DeliverableRevisionRequest_clientId_status_a85608f5';
+                  readonly prefix: 'DeliverableRevisionRequest_clientId_status';
+                  readonly columns: readonly ['clientId', 'status'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_clientUserId_clientId_idx_2064d573';
+                  readonly prefix: 'DeliverableRevisionRequest_clientUserId_clientId_idx';
+                  readonly columns: readonly ['clientUserId', 'clientId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_clientUserId_createdAt_cd534c8e';
+                  readonly prefix: 'DeliverableRevisionRequest_clientUserId_createdAt';
+                  readonly columns: readonly ['clientUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_deliverableId_createdAt_83d1a636';
+                  readonly prefix: 'DeliverableRevisionRequest_deliverableId_createdAt';
+                  readonly columns: readonly ['deliverableId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_deliverableId_projectId_idx_2303241d';
+                  readonly prefix: 'DeliverableRevisionRequest_deliverableId_projectId_idx';
+                  readonly columns: readonly ['deliverableId', 'projectId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_projectId_clientId_idx_d034df3a';
+                  readonly prefix: 'DeliverableRevisionRequest_projectId_clientId_idx';
+                  readonly columns: readonly ['projectId', 'clientId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_projectId_createdAt_d2d6484f';
+                  readonly prefix: 'DeliverableRevisionRequest_projectId_createdAt';
+                  readonly columns: readonly ['projectId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'DeliverableRevisionRequest_reviewedByAdminUserId_ae5f96ea';
+                  readonly prefix: 'DeliverableRevisionRequest_reviewedByAdminUserId';
+                  readonly columns: readonly ['reviewedByAdminUserId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DeliverableRevisionRequest';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DeliverableRevisionRequest';
+                    readonly columns: readonly ['clientUserId', 'clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['id', 'clientId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DeliverableRevisionRequest';
+                    readonly columns: readonly ['deliverableId', 'projectId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['id', 'projectId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DeliverableRevisionRequest';
+                    readonly columns: readonly ['projectId', 'clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Project';
+                    readonly columns: readonly ['id', 'clientId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DeliverableRevisionRequest';
+                    readonly columns: readonly ['reviewedByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly Enquiry: {
               columns: {
                 readonly additionalRequirements: {
@@ -529,8 +1960,859 @@ type ContractBase = Omit<
               ];
               foreignKeys: readonly [];
             };
+            readonly EnquiryFollowUp: {
+              columns: {
+                readonly completedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly completedByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly enquiryId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly scheduledFor: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'EnquiryFollowUp_completedByAdminUserId_completedAt_69f0519f';
+                  readonly prefix: 'EnquiryFollowUp_completedByAdminUserId_completedAt';
+                  readonly columns: readonly ['completedByAdminUserId', 'completedAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'EnquiryFollowUp_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'EnquiryFollowUp_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'EnquiryFollowUp_enquiryId_completedAt_f04ccc26';
+                  readonly prefix: 'EnquiryFollowUp_enquiryId_completedAt';
+                  readonly columns: readonly ['enquiryId', 'completedAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'EnquiryFollowUp_enquiryId_scheduledFor_cb158fb1';
+                  readonly prefix: 'EnquiryFollowUp_enquiryId_scheduledFor';
+                  readonly columns: readonly ['enquiryId', 'scheduledFor'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryFollowUp';
+                    readonly columns: readonly ['completedByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryFollowUp';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryFollowUp';
+                    readonly columns: readonly ['enquiryId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Enquiry';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly EnquiryInternalNote: {
+              columns: {
+                readonly adminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly body: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly enquiryId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'EnquiryInternalNote_adminUserId_createdAt_ffd56a6d';
+                  readonly prefix: 'EnquiryInternalNote_adminUserId_createdAt';
+                  readonly columns: readonly ['adminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'EnquiryInternalNote_enquiryId_createdAt_46b42754';
+                  readonly prefix: 'EnquiryInternalNote_enquiryId_createdAt';
+                  readonly columns: readonly ['enquiryId', 'createdAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryInternalNote';
+                    readonly columns: readonly ['adminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryInternalNote';
+                    readonly columns: readonly ['enquiryId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Enquiry';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly EnquiryStatusChange: {
+              columns: {
+                readonly adminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly changedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly enquiryId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly newStatus: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly previousStatus: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'EnquiryStatusChange_adminUserId_changedAt_41dd522d';
+                  readonly prefix: 'EnquiryStatusChange_adminUserId_changedAt';
+                  readonly columns: readonly ['adminUserId', 'changedAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'EnquiryStatusChange_enquiryId_changedAt_a8db3c82';
+                  readonly prefix: 'EnquiryStatusChange_enquiryId_changedAt';
+                  readonly columns: readonly ['enquiryId', 'changedAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryStatusChange';
+                    readonly columns: readonly ['adminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EnquiryStatusChange';
+                    readonly columns: readonly ['enquiryId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Enquiry';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Project: {
+              columns: {
+                readonly budgetAmount: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly currencyCode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly progress: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+                readonly projectNumber: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly startDate: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PLANNED'>;
+                  };
+                  readonly many: false;
+                };
+                readonly targetDate: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['id', 'clientId'] },
+                { readonly columns: readonly ['projectNumber'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'Project_clientId_status_a85608f5';
+                  readonly prefix: 'Project_clientId_status';
+                  readonly columns: readonly ['clientId', 'status'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Project_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'Project_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Project_status_updatedAt_29f913bb';
+                  readonly prefix: 'Project_status_updatedAt';
+                  readonly columns: readonly ['status', 'updatedAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Project';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Project';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ProjectDeliverable: {
+              columns: {
+                readonly byteSize: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly deliverableKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly milestoneId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly mimeType: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly originalFileName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly projectId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly reviewStatus: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PENDING_REVIEW'>;
+                  };
+                  readonly many: false;
+                };
+                readonly reviewedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly reviewedByClientUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly sha256Checksum: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly storageKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly version: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 1>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['id', 'projectId'] },
+                { readonly columns: readonly ['projectId', 'deliverableKey', 'version'] },
+                { readonly columns: readonly ['storageKey'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'ProjectDeliverable_clientId_reviewStatus_6626d432';
+                  readonly prefix: 'ProjectDeliverable_clientId_reviewStatus';
+                  readonly columns: readonly ['clientId', 'reviewStatus'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'ProjectDeliverable_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_milestoneId_projectId_e3ea4f2b';
+                  readonly prefix: 'ProjectDeliverable_milestoneId_projectId';
+                  readonly columns: readonly ['milestoneId', 'projectId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_projectId_clientId_idx_d034df3a';
+                  readonly prefix: 'ProjectDeliverable_projectId_clientId_idx';
+                  readonly columns: readonly ['projectId', 'clientId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_projectId_createdAt_d2d6484f';
+                  readonly prefix: 'ProjectDeliverable_projectId_createdAt';
+                  readonly columns: readonly ['projectId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_projectId_reviewStatus_5bf0f5d3';
+                  readonly prefix: 'ProjectDeliverable_projectId_reviewStatus';
+                  readonly columns: readonly ['projectId', 'reviewStatus'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectDeliverable_reviewedByClientUserId_clientId_6b0279e9';
+                  readonly prefix: 'ProjectDeliverable_reviewedByClientUserId_clientId';
+                  readonly columns: readonly ['reviewedByClientUserId', 'clientId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['milestoneId', 'projectId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectMilestone';
+                    readonly columns: readonly ['id', 'projectId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['projectId', 'clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Project';
+                    readonly columns: readonly ['id', 'clientId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectDeliverable';
+                    readonly columns: readonly ['reviewedByClientUserId', 'clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientUser';
+                    readonly columns: readonly ['id', 'clientId'];
+                  };
+                },
+              ];
+            };
+            readonly ProjectMilestone: {
+              columns: {
+                readonly completedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly createdByAdminUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly dueDate: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly progress: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+                readonly projectId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sortOrder: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+                readonly startDate: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PLANNED'>;
+                  };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['id', 'projectId'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'ProjectMilestone_createdByAdminUserId_createdAt_3c703351';
+                  readonly prefix: 'ProjectMilestone_createdByAdminUserId_createdAt';
+                  readonly columns: readonly ['createdByAdminUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectMilestone_dueDate_idx_fb527616';
+                  readonly prefix: 'ProjectMilestone_dueDate_idx';
+                  readonly columns: readonly ['dueDate'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectMilestone_projectId_sortOrder_853b79e8';
+                  readonly prefix: 'ProjectMilestone_projectId_sortOrder';
+                  readonly columns: readonly ['projectId', 'sortOrder'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ProjectMilestone_projectId_status_57a5993e';
+                  readonly prefix: 'ProjectMilestone_projectId_status';
+                  readonly columns: readonly ['projectId', 'status'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectMilestone';
+                    readonly columns: readonly ['createdByAdminUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AdminUser';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ProjectMilestone';
+                    readonly columns: readonly ['projectId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Project';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
           };
           readonly valueSet: {
+            readonly AdminAuditAction: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'ADMIN_LOGIN',
+                'ADMIN_LOGOUT',
+                'ADMIN_PROFILE_UPDATED',
+                'ADMIN_PASSWORD_CHANGED',
+                'CLIENT_UPDATED',
+                'CLIENT_PORTAL_ACCESS_PROVISIONED',
+                'CLIENT_PORTAL_ACCESS_UPDATED',
+                'PROJECT_CREATED',
+                'PROJECT_UPDATED',
+                'MILESTONE_CREATED',
+                'MILESTONE_UPDATED',
+                'DELIVERABLE_CREATED',
+                'DELIVERABLE_UPDATED',
+                'REVISION_REQUEST_UPDATED',
+                'ENQUIRY_CONVERTED',
+                'BUSINESS_PROFILE_UPDATED',
+              ];
+            };
+            readonly DeliverableReviewStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING_REVIEW', 'APPROVED', 'REVISION_REQUESTED'];
+            };
             readonly EnquiryStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly [
@@ -541,6 +2823,35 @@ type ContractBase = Omit<
                 'CONVERTED',
                 'REJECTED',
               ];
+            };
+            readonly MilestoneStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PLANNED', 'IN_PROGRESS', 'COMPLETED', 'BLOCKED'];
+            };
+            readonly PortalAuditAction: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'PORTAL_LOGIN',
+                'PORTAL_LOGOUT',
+                'PORTAL_PASSWORD_CHANGED',
+                'PORTAL_PROFILE_UPDATED',
+                'DELIVERABLE_APPROVED',
+                'REVISION_REQUEST_SUBMITTED',
+              ];
+            };
+            readonly ProjectStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'PLANNED',
+                'IN_PROGRESS',
+                'ON_HOLD',
+                'COMPLETED',
+                'CANCELLED',
+              ];
+            };
+            readonly RevisionRequestStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['OPEN', 'IN_REVIEW', 'RESOLVED', 'DECLINED'];
             };
           };
         };
@@ -553,12 +2864,1069 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly AdminAuditLog: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AdminAuditLog';
+    };
+    readonly AdminSession: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AdminSession';
+    };
+    readonly AdminUser: { readonly namespace: 'public' & NamespaceId; readonly model: 'AdminUser' };
+    readonly BusinessProfile: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'BusinessProfile';
+    };
+    readonly Client: { readonly namespace: 'public' & NamespaceId; readonly model: 'Client' };
+    readonly ClientAuditLog: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ClientAuditLog';
+    };
+    readonly ClientSession: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ClientSession';
+    };
+    readonly ClientUser: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ClientUser';
+    };
+    readonly DeliverableRevisionRequest: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'DeliverableRevisionRequest';
+    };
     readonly Enquiry: { readonly namespace: 'public' & NamespaceId; readonly model: 'Enquiry' };
+    readonly EnquiryFollowUp: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EnquiryFollowUp';
+    };
+    readonly EnquiryInternalNote: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EnquiryInternalNote';
+    };
+    readonly EnquiryStatusChange: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EnquiryStatusChange';
+    };
+    readonly Project: { readonly namespace: 'public' & NamespaceId; readonly model: 'Project' };
+    readonly ProjectDeliverable: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ProjectDeliverable';
+    };
+    readonly ProjectMilestone: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ProjectMilestone';
+    };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly AdminAuditLog: {
+            readonly fields: {
+              readonly action: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly adminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly summary: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetType: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly adminUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['adminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'AdminAuditLog';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly action: { readonly column: 'action' };
+                readonly adminUserId: { readonly column: 'adminUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly summary: { readonly column: 'summary' };
+                readonly targetId: { readonly column: 'targetId' };
+                readonly targetType: { readonly column: 'targetType' };
+              };
+            };
+          };
+          readonly AdminSession: {
+            readonly fields: {
+              readonly adminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly revokedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly tokenHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly adminUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['adminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'AdminSession';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly adminUserId: { readonly column: 'adminUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly expiresAt: { readonly column: 'expiresAt' };
+                readonly id: { readonly column: 'id' };
+                readonly revokedAt: { readonly column: 'revokedAt' };
+                readonly tokenHash: { readonly column: 'tokenHash' };
+              };
+            };
+          };
+          readonly AdminUser: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly displayName: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly isActive: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly passwordHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly auditLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminAuditLog';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['adminUserId'];
+                };
+              };
+              readonly completedFollowUps: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryFollowUp';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['completedByAdminUserId'];
+                };
+              };
+              readonly createdClientUsers: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly createdClients: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly createdDeliverables: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly createdFollowUps: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryFollowUp';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly createdMilestones: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectMilestone';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly createdProjects: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Project';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdByAdminUserId'];
+                };
+              };
+              readonly internalNotes: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryInternalNote';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['adminUserId'];
+                };
+              };
+              readonly reviewedRevisions: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DeliverableRevisionRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['reviewedByAdminUserId'];
+                };
+              };
+              readonly sessions: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminSession';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['adminUserId'];
+                };
+              };
+              readonly statusChanges: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryStatusChange';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['adminUserId'];
+                };
+              };
+              readonly updatedBusinessProfiles: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BusinessProfile';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['updatedByAdminUserId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'AdminUser';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly displayName: { readonly column: 'displayName' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly isActive: { readonly column: 'isActive' };
+                readonly passwordHash: { readonly column: 'passwordHash' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly BusinessProfile: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly businessName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly contactEmail: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly contactPhone: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly singletonKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly tagline: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly updatedByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly website: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly updatedByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['updatedByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'BusinessProfile';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly address: { readonly column: 'address' };
+                readonly businessName: { readonly column: 'businessName' };
+                readonly contactEmail: { readonly column: 'contactEmail' };
+                readonly contactPhone: { readonly column: 'contactPhone' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+                readonly singletonKey: { readonly column: 'singletonKey' };
+                readonly tagline: { readonly column: 'tagline' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly updatedByAdminUserId: { readonly column: 'updatedByAdminUserId' };
+                readonly website: { readonly column: 'website' };
+              };
+            };
+          };
+          readonly Client: {
+            readonly fields: {
+              readonly clientNumber: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly phone: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly primaryContactName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sourceEnquiryId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly website: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly deliverables: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
+              readonly portalAuditLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientAuditLog';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
+              readonly portalUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
+              readonly projects: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Project';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
+              readonly revisionRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DeliverableRevisionRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
+              readonly sourceEnquiry: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Enquiry';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['sourceEnquiryId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Client';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly clientNumber: { readonly column: 'clientNumber' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly phone: { readonly column: 'phone' };
+                readonly primaryContactName: { readonly column: 'primaryContactName' };
+                readonly sourceEnquiryId: { readonly column: 'sourceEnquiryId' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly website: { readonly column: 'website' };
+              };
+            };
+          };
+          readonly ClientAuditLog: {
+            readonly fields: {
+              readonly action: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly clientUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly summary: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetType: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly clientUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ClientAuditLog';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly action: { readonly column: 'action' };
+                readonly clientId: { readonly column: 'clientId' };
+                readonly clientUserId: { readonly column: 'clientUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly summary: { readonly column: 'summary' };
+                readonly targetId: { readonly column: 'targetId' };
+                readonly targetType: { readonly column: 'targetType' };
+              };
+            };
+          };
+          readonly ClientSession: {
+            readonly fields: {
+              readonly clientUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly revokedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly tokenHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly clientUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ClientSession';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly clientUserId: { readonly column: 'clientUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly expiresAt: { readonly column: 'expiresAt' };
+                readonly id: { readonly column: 'id' };
+                readonly revokedAt: { readonly column: 'revokedAt' };
+                readonly tokenHash: { readonly column: 'tokenHash' };
+              };
+            };
+          };
+          readonly ClientUser: {
+            readonly fields: {
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly displayName: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly isActive: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly lastLoginAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly passwordHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly auditLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientAuditLog';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientUserId'];
+                };
+              };
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly reviewedDeliverables: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'clientId'];
+                  readonly targetFields: readonly ['reviewedByClientUserId', 'clientId'];
+                };
+              };
+              readonly revisionRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DeliverableRevisionRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'clientId'];
+                  readonly targetFields: readonly ['clientUserId', 'clientId'];
+                };
+              };
+              readonly sessions: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientSession';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientUserId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ClientUser';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly clientId: { readonly column: 'clientId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly displayName: { readonly column: 'displayName' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly isActive: { readonly column: 'isActive' };
+                readonly lastLoginAt: { readonly column: 'lastLoginAt' };
+                readonly passwordHash: { readonly column: 'passwordHash' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly DeliverableRevisionRequest: {
+            readonly fields: {
+              readonly adminResponse: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly clientUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly deliverableId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly projectId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly resolvedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly reviewedByAdminUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly clientUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientUserId', 'clientId'];
+                  readonly targetFields: readonly ['id', 'clientId'];
+                };
+              };
+              readonly deliverable: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['deliverableId', 'projectId'];
+                  readonly targetFields: readonly ['id', 'projectId'];
+                };
+              };
+              readonly project: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Project';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['projectId', 'clientId'];
+                  readonly targetFields: readonly ['id', 'clientId'];
+                };
+              };
+              readonly reviewedByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['reviewedByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'DeliverableRevisionRequest';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly adminResponse: { readonly column: 'adminResponse' };
+                readonly clientId: { readonly column: 'clientId' };
+                readonly clientUserId: { readonly column: 'clientUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly deliverableId: { readonly column: 'deliverableId' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+                readonly projectId: { readonly column: 'projectId' };
+                readonly resolvedAt: { readonly column: 'resolvedAt' };
+                readonly reviewedByAdminUserId: { readonly column: 'reviewedByAdminUserId' };
+                readonly status: { readonly column: 'status' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
           readonly Enquiry: {
             readonly fields: {
               readonly additionalRequirements: {
@@ -642,7 +4010,53 @@ type ContractBase = Omit<
                 };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['sourceEnquiryId'];
+                };
+              };
+              readonly followUps: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryFollowUp';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['enquiryId'];
+                };
+              };
+              readonly internalNotes: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryInternalNote';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['enquiryId'];
+                };
+              };
+              readonly statusChanges: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EnquiryStatusChange';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['enquiryId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Enquiry';
               readonly namespaceId: 'public';
@@ -667,8 +4081,759 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly EnquiryFollowUp: {
+            readonly fields: {
+              readonly completedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly completedByAdminUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly enquiryId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly scheduledFor: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly completedByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['completedByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly enquiry: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Enquiry';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['enquiryId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'EnquiryFollowUp';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly completedAt: { readonly column: 'completedAt' };
+                readonly completedByAdminUserId: { readonly column: 'completedByAdminUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly enquiryId: { readonly column: 'enquiryId' };
+                readonly id: { readonly column: 'id' };
+                readonly scheduledFor: { readonly column: 'scheduledFor' };
+              };
+            };
+          };
+          readonly EnquiryInternalNote: {
+            readonly fields: {
+              readonly adminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly body: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly enquiryId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly adminUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['adminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly enquiry: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Enquiry';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['enquiryId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'EnquiryInternalNote';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly adminUserId: { readonly column: 'adminUserId' };
+                readonly body: { readonly column: 'body' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly enquiryId: { readonly column: 'enquiryId' };
+                readonly id: { readonly column: 'id' };
+              };
+            };
+          };
+          readonly EnquiryStatusChange: {
+            readonly fields: {
+              readonly adminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly changedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly enquiryId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly newStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly previousStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly adminUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['adminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly enquiry: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Enquiry';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['enquiryId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'EnquiryStatusChange';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly adminUserId: { readonly column: 'adminUserId' };
+                readonly changedAt: { readonly column: 'changedAt' };
+                readonly enquiryId: { readonly column: 'enquiryId' };
+                readonly id: { readonly column: 'id' };
+                readonly newStatus: { readonly column: 'newStatus' };
+                readonly previousStatus: { readonly column: 'previousStatus' };
+              };
+            };
+          };
+          readonly Project: {
+            readonly fields: {
+              readonly budgetAmount: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                };
+              };
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly currencyCode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly progress: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly projectNumber: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly startDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly deliverables: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'clientId'];
+                  readonly targetFields: readonly ['projectId', 'clientId'];
+                };
+              };
+              readonly milestones: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectMilestone';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['projectId'];
+                };
+              };
+              readonly revisionRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DeliverableRevisionRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'clientId'];
+                  readonly targetFields: readonly ['projectId', 'clientId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Project';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly budgetAmount: { readonly column: 'budgetAmount' };
+                readonly clientId: { readonly column: 'clientId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly currencyCode: { readonly column: 'currencyCode' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+                readonly progress: { readonly column: 'progress' };
+                readonly projectNumber: { readonly column: 'projectNumber' };
+                readonly startDate: { readonly column: 'startDate' };
+                readonly status: { readonly column: 'status' };
+                readonly targetDate: { readonly column: 'targetDate' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly ProjectDeliverable: {
+            readonly fields: {
+              readonly byteSize: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly deliverableKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly milestoneId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly mimeType: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly originalFileName: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly projectId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly reviewedByClientUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sha256Checksum: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly storageKey: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly version: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly milestone: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectMilestone';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['milestoneId', 'projectId'];
+                  readonly targetFields: readonly ['id', 'projectId'];
+                };
+              };
+              readonly project: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Project';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['projectId', 'clientId'];
+                  readonly targetFields: readonly ['id', 'clientId'];
+                };
+              };
+              readonly reviewedByClient: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['reviewedByClientUserId', 'clientId'];
+                  readonly targetFields: readonly ['id', 'clientId'];
+                };
+              };
+              readonly revisionRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DeliverableRevisionRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'projectId'];
+                  readonly targetFields: readonly ['deliverableId', 'projectId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ProjectDeliverable';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly byteSize: { readonly column: 'byteSize' };
+                readonly clientId: { readonly column: 'clientId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly deliverableKey: { readonly column: 'deliverableKey' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+                readonly milestoneId: { readonly column: 'milestoneId' };
+                readonly mimeType: { readonly column: 'mimeType' };
+                readonly originalFileName: { readonly column: 'originalFileName' };
+                readonly projectId: { readonly column: 'projectId' };
+                readonly reviewStatus: { readonly column: 'reviewStatus' };
+                readonly reviewedAt: { readonly column: 'reviewedAt' };
+                readonly reviewedByClientUserId: { readonly column: 'reviewedByClientUserId' };
+                readonly sha256Checksum: { readonly column: 'sha256Checksum' };
+                readonly storageKey: { readonly column: 'storageKey' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly version: { readonly column: 'version' };
+              };
+            };
+          };
+          readonly ProjectMilestone: {
+            readonly fields: {
+              readonly completedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdByAdminUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly dueDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly progress: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly projectId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sortOrder: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly startDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly createdByAdmin: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AdminUser';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdByAdminUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly deliverables: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ProjectDeliverable';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id', 'projectId'];
+                  readonly targetFields: readonly ['milestoneId', 'projectId'];
+                };
+              };
+              readonly project: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Project';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['projectId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ProjectMilestone';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly completedAt: { readonly column: 'completedAt' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly createdByAdminUserId: { readonly column: 'createdByAdminUserId' };
+                readonly description: { readonly column: 'description' };
+                readonly dueDate: { readonly column: 'dueDate' };
+                readonly id: { readonly column: 'id' };
+                readonly progress: { readonly column: 'progress' };
+                readonly projectId: { readonly column: 'projectId' };
+                readonly sortOrder: { readonly column: 'sortOrder' };
+                readonly startDate: { readonly column: 'startDate' };
+                readonly status: { readonly column: 'status' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
         };
         readonly enum: {
+          readonly AdminAuditAction: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'ADMIN_LOGIN'; readonly value: 'ADMIN_LOGIN' },
+              { readonly name: 'ADMIN_LOGOUT'; readonly value: 'ADMIN_LOGOUT' },
+              { readonly name: 'ADMIN_PROFILE_UPDATED'; readonly value: 'ADMIN_PROFILE_UPDATED' },
+              { readonly name: 'ADMIN_PASSWORD_CHANGED'; readonly value: 'ADMIN_PASSWORD_CHANGED' },
+              { readonly name: 'CLIENT_UPDATED'; readonly value: 'CLIENT_UPDATED' },
+              {
+                readonly name: 'CLIENT_PORTAL_ACCESS_PROVISIONED';
+                readonly value: 'CLIENT_PORTAL_ACCESS_PROVISIONED';
+              },
+              {
+                readonly name: 'CLIENT_PORTAL_ACCESS_UPDATED';
+                readonly value: 'CLIENT_PORTAL_ACCESS_UPDATED';
+              },
+              { readonly name: 'PROJECT_CREATED'; readonly value: 'PROJECT_CREATED' },
+              { readonly name: 'PROJECT_UPDATED'; readonly value: 'PROJECT_UPDATED' },
+              { readonly name: 'MILESTONE_CREATED'; readonly value: 'MILESTONE_CREATED' },
+              { readonly name: 'MILESTONE_UPDATED'; readonly value: 'MILESTONE_UPDATED' },
+              { readonly name: 'DELIVERABLE_CREATED'; readonly value: 'DELIVERABLE_CREATED' },
+              { readonly name: 'DELIVERABLE_UPDATED'; readonly value: 'DELIVERABLE_UPDATED' },
+              {
+                readonly name: 'REVISION_REQUEST_UPDATED';
+                readonly value: 'REVISION_REQUEST_UPDATED';
+              },
+              { readonly name: 'ENQUIRY_CONVERTED'; readonly value: 'ENQUIRY_CONVERTED' },
+              {
+                readonly name: 'BUSINESS_PROFILE_UPDATED';
+                readonly value: 'BUSINESS_PROFILE_UPDATED';
+              },
+            ];
+          };
+          readonly DeliverableReviewStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING_REVIEW'; readonly value: 'PENDING_REVIEW' },
+              { readonly name: 'APPROVED'; readonly value: 'APPROVED' },
+              { readonly name: 'REVISION_REQUESTED'; readonly value: 'REVISION_REQUESTED' },
+            ];
+          };
           readonly EnquiryStatus: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -680,8 +4845,88 @@ type ContractBase = Omit<
               { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
             ];
           };
+          readonly MilestoneStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PLANNED'; readonly value: 'PLANNED' },
+              { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+              { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+              { readonly name: 'BLOCKED'; readonly value: 'BLOCKED' },
+            ];
+          };
+          readonly PortalAuditAction: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PORTAL_LOGIN'; readonly value: 'PORTAL_LOGIN' },
+              { readonly name: 'PORTAL_LOGOUT'; readonly value: 'PORTAL_LOGOUT' },
+              {
+                readonly name: 'PORTAL_PASSWORD_CHANGED';
+                readonly value: 'PORTAL_PASSWORD_CHANGED';
+              },
+              { readonly name: 'PORTAL_PROFILE_UPDATED'; readonly value: 'PORTAL_PROFILE_UPDATED' },
+              { readonly name: 'DELIVERABLE_APPROVED'; readonly value: 'DELIVERABLE_APPROVED' },
+              {
+                readonly name: 'REVISION_REQUEST_SUBMITTED';
+                readonly value: 'REVISION_REQUEST_SUBMITTED';
+              },
+            ];
+          };
+          readonly ProjectStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PLANNED'; readonly value: 'PLANNED' },
+              { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+              { readonly name: 'ON_HOLD'; readonly value: 'ON_HOLD' },
+              { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+              { readonly name: 'CANCELLED'; readonly value: 'CANCELLED' },
+            ];
+          };
+          readonly RevisionRequestStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'OPEN'; readonly value: 'OPEN' },
+              { readonly name: 'IN_REVIEW'; readonly value: 'IN_REVIEW' },
+              { readonly name: 'RESOLVED'; readonly value: 'RESOLVED' },
+              { readonly name: 'DECLINED'; readonly value: 'DECLINED' },
+            ];
+          };
         };
         readonly enumMemberTypes?: {
+          readonly AdminAuditAction: readonly [
+            { readonly name: 'ADMIN_LOGIN'; readonly value: 'ADMIN_LOGIN' },
+            { readonly name: 'ADMIN_LOGOUT'; readonly value: 'ADMIN_LOGOUT' },
+            { readonly name: 'ADMIN_PROFILE_UPDATED'; readonly value: 'ADMIN_PROFILE_UPDATED' },
+            { readonly name: 'ADMIN_PASSWORD_CHANGED'; readonly value: 'ADMIN_PASSWORD_CHANGED' },
+            { readonly name: 'CLIENT_UPDATED'; readonly value: 'CLIENT_UPDATED' },
+            {
+              readonly name: 'CLIENT_PORTAL_ACCESS_PROVISIONED';
+              readonly value: 'CLIENT_PORTAL_ACCESS_PROVISIONED';
+            },
+            {
+              readonly name: 'CLIENT_PORTAL_ACCESS_UPDATED';
+              readonly value: 'CLIENT_PORTAL_ACCESS_UPDATED';
+            },
+            { readonly name: 'PROJECT_CREATED'; readonly value: 'PROJECT_CREATED' },
+            { readonly name: 'PROJECT_UPDATED'; readonly value: 'PROJECT_UPDATED' },
+            { readonly name: 'MILESTONE_CREATED'; readonly value: 'MILESTONE_CREATED' },
+            { readonly name: 'MILESTONE_UPDATED'; readonly value: 'MILESTONE_UPDATED' },
+            { readonly name: 'DELIVERABLE_CREATED'; readonly value: 'DELIVERABLE_CREATED' },
+            { readonly name: 'DELIVERABLE_UPDATED'; readonly value: 'DELIVERABLE_UPDATED' },
+            {
+              readonly name: 'REVISION_REQUEST_UPDATED';
+              readonly value: 'REVISION_REQUEST_UPDATED';
+            },
+            { readonly name: 'ENQUIRY_CONVERTED'; readonly value: 'ENQUIRY_CONVERTED' },
+            {
+              readonly name: 'BUSINESS_PROFILE_UPDATED';
+              readonly value: 'BUSINESS_PROFILE_UPDATED';
+            },
+          ];
+          readonly DeliverableReviewStatus: readonly [
+            { readonly name: 'PENDING_REVIEW'; readonly value: 'PENDING_REVIEW' },
+            { readonly name: 'APPROVED'; readonly value: 'APPROVED' },
+            { readonly name: 'REVISION_REQUESTED'; readonly value: 'REVISION_REQUESTED' },
+          ];
           readonly EnquiryStatus: readonly [
             { readonly name: 'NEW'; readonly value: 'NEW' },
             { readonly name: 'CONTACTED'; readonly value: 'CONTACTED' },
@@ -689,6 +4934,36 @@ type ContractBase = Omit<
             { readonly name: 'PROPOSAL_SENT'; readonly value: 'PROPOSAL_SENT' },
             { readonly name: 'CONVERTED'; readonly value: 'CONVERTED' },
             { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
+          ];
+          readonly MilestoneStatus: readonly [
+            { readonly name: 'PLANNED'; readonly value: 'PLANNED' },
+            { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+            { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+            { readonly name: 'BLOCKED'; readonly value: 'BLOCKED' },
+          ];
+          readonly PortalAuditAction: readonly [
+            { readonly name: 'PORTAL_LOGIN'; readonly value: 'PORTAL_LOGIN' },
+            { readonly name: 'PORTAL_LOGOUT'; readonly value: 'PORTAL_LOGOUT' },
+            { readonly name: 'PORTAL_PASSWORD_CHANGED'; readonly value: 'PORTAL_PASSWORD_CHANGED' },
+            { readonly name: 'PORTAL_PROFILE_UPDATED'; readonly value: 'PORTAL_PROFILE_UPDATED' },
+            { readonly name: 'DELIVERABLE_APPROVED'; readonly value: 'DELIVERABLE_APPROVED' },
+            {
+              readonly name: 'REVISION_REQUEST_SUBMITTED';
+              readonly value: 'REVISION_REQUEST_SUBMITTED';
+            },
+          ];
+          readonly ProjectStatus: readonly [
+            { readonly name: 'PLANNED'; readonly value: 'PLANNED' },
+            { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
+            { readonly name: 'ON_HOLD'; readonly value: 'ON_HOLD' },
+            { readonly name: 'COMPLETED'; readonly value: 'COMPLETED' },
+            { readonly name: 'CANCELLED'; readonly value: 'CANCELLED' },
+          ];
+          readonly RevisionRequestStatus: readonly [
+            { readonly name: 'OPEN'; readonly value: 'OPEN' },
+            { readonly name: 'IN_REVIEW'; readonly value: 'IN_REVIEW' },
+            { readonly name: 'RESOLVED'; readonly value: 'RESOLVED' },
+            { readonly name: 'DECLINED'; readonly value: 'DECLINED' },
           ];
         };
       };
@@ -727,6 +5002,163 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
+            readonly entry: 'AdminAuditLog';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'AdminSession';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'AdminUser';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'AdminUser';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'BusinessProfile';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'BusinessProfile';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Client';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Client';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ClientAuditLog';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ClientSession';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ClientUser';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ClientUser';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'DeliverableRevisionRequest';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'DeliverableRevisionRequest';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
             readonly entry: 'Enquiry';
             readonly field: 'id';
             readonly namespace: 'public';
@@ -745,6 +5177,105 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'Enquiry';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'EnquiryFollowUp';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'EnquiryInternalNote';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'EnquiryStatusChange';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Project';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Project';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ProjectDeliverable';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ProjectDeliverable';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ProjectMilestone';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ProjectMilestone';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

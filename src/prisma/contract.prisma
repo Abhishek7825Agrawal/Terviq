@@ -14,6 +14,62 @@ enum EnquiryStatus {
   REJECTED
 }
 
+enum ProjectStatus {
+  PLANNED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum MilestoneStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  BLOCKED
+}
+
+enum DeliverableReviewStatus {
+  PENDING_REVIEW
+  APPROVED
+  REVISION_REQUESTED
+}
+
+enum RevisionRequestStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  DECLINED
+}
+
+enum AdminAuditAction {
+  ADMIN_LOGIN
+  ADMIN_LOGOUT
+  ADMIN_PROFILE_UPDATED
+  ADMIN_PASSWORD_CHANGED
+  CLIENT_UPDATED
+  CLIENT_PORTAL_ACCESS_PROVISIONED
+  CLIENT_PORTAL_ACCESS_UPDATED
+  PROJECT_CREATED
+  PROJECT_UPDATED
+  MILESTONE_CREATED
+  MILESTONE_UPDATED
+  DELIVERABLE_CREATED
+  DELIVERABLE_UPDATED
+  REVISION_REQUEST_UPDATED
+  ENQUIRY_CONVERTED
+  BUSINESS_PROFILE_UPDATED
+}
+
+enum PortalAuditAction {
+  PORTAL_LOGIN
+  PORTAL_LOGOUT
+  PORTAL_PASSWORD_CHANGED
+  PORTAL_PROFILE_UPDATED
+  DELIVERABLE_APPROVED
+  REVISION_REQUEST_SUBMITTED
+}
+
 model Enquiry {
   id                     String        @id @onCreate(uuid())
   enquiryNumber          String        @unique
@@ -35,4 +91,347 @@ model Enquiry {
 
   @@index([email, createdAt])
   @@index([status, createdAt])
+
+  statusChanges EnquiryStatusChange[]
+  internalNotes EnquiryInternalNote[]
+  followUps     EnquiryFollowUp[]
+  client        Client?
+}
+
+model AdminUser {
+  id           String         @id @onCreate(uuid())
+  email        String         @unique
+  displayName  String?
+  passwordHash String
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @onCreate(now()) @onUpdate(now())
+  sessions     AdminSession[]
+  statusChanges EnquiryStatusChange[]
+  internalNotes EnquiryInternalNote[]
+  createdFollowUps EnquiryFollowUp[] @relation("EnquiryFollowUpCreatedBy")
+  completedFollowUps EnquiryFollowUp[] @relation("EnquiryFollowUpCompletedBy")
+  createdClients Client[] @relation("ClientCreatedBy")
+  createdClientUsers ClientUser[] @relation("ClientUserCreatedBy")
+  createdProjects Project[] @relation("ProjectCreatedBy")
+  createdMilestones ProjectMilestone[] @relation("MilestoneCreatedBy")
+  createdDeliverables ProjectDeliverable[] @relation("DeliverableCreatedBy")
+  reviewedRevisions DeliverableRevisionRequest[] @relation("RevisionReviewedByAdmin")
+  auditLogs AdminAuditLog[]
+  updatedBusinessProfiles BusinessProfile[]
+
+  @@check(expression: sql`email = lower(btrim(email))`, name: "AdminUser_email_normalized")
+}
+
+model AdminSession {
+  id          String    @id @onCreate(uuid())
+  adminUserId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+  revokedAt   DateTime?
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade, index: "AdminSession_adminUserId_expiresAt")
+
+  @@index([adminUserId, expiresAt], name: "AdminSession_adminUserId_expiresAt")
+  @@index([expiresAt])
+}
+
+model EnquiryStatusChange {
+  id             String        @id @onCreate(uuid())
+  enquiryId      String
+  adminUserId    String
+  previousStatus EnquiryStatus
+  newStatus      EnquiryStatus
+  changedAt      DateTime      @default(now())
+  enquiry        Enquiry       @relation(fields: [enquiryId], references: [id], onDelete: Restrict, index: "EnquiryStatusChange_enquiryId_changedAt")
+  adminUser      AdminUser     @relation(fields: [adminUserId], references: [id], onDelete: Restrict, index: "EnquiryStatusChange_adminUserId_changedAt")
+
+  @@index([enquiryId, changedAt], name: "EnquiryStatusChange_enquiryId_changedAt")
+  @@index([adminUserId, changedAt], name: "EnquiryStatusChange_adminUserId_changedAt")
+}
+
+model EnquiryInternalNote {
+  id          String    @id @onCreate(uuid())
+  enquiryId   String
+  adminUserId String
+  body        String
+  createdAt   DateTime  @default(now())
+  enquiry     Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Restrict, index: "EnquiryInternalNote_enquiryId_createdAt")
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Restrict, index: "EnquiryInternalNote_adminUserId_createdAt")
+
+  @@index([enquiryId, createdAt], name: "EnquiryInternalNote_enquiryId_createdAt")
+  @@index([adminUserId, createdAt], name: "EnquiryInternalNote_adminUserId_createdAt")
+}
+
+model EnquiryFollowUp {
+  id                      String    @id @onCreate(uuid())
+  enquiryId               String
+  createdByAdminUserId    String
+  scheduledFor            DateTime
+  createdAt               DateTime  @default(now())
+  completedAt             DateTime?
+  completedByAdminUserId  String?
+  enquiry                 Enquiry   @relation(fields: [enquiryId], references: [id], onDelete: Restrict, index: "EnquiryFollowUp_enquiryId_scheduledFor")
+  createdByAdmin          AdminUser @relation("EnquiryFollowUpCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "EnquiryFollowUp_createdByAdminUserId_createdAt")
+  completedByAdmin        AdminUser? @relation("EnquiryFollowUpCompletedBy", fields: [completedByAdminUserId], references: [id], onDelete: Restrict, index: "EnquiryFollowUp_completedByAdminUserId_completedAt")
+
+  @@index([enquiryId, scheduledFor], name: "EnquiryFollowUp_enquiryId_scheduledFor")
+  @@index([enquiryId, completedAt], name: "EnquiryFollowUp_enquiryId_completedAt")
+  @@index([createdByAdminUserId, createdAt], name: "EnquiryFollowUp_createdByAdminUserId_createdAt")
+  @@index([completedByAdminUserId, completedAt], name: "EnquiryFollowUp_completedByAdminUserId_completedAt")
+  @@check(expression: sql`("completedAt" IS NULL) = ("completedByAdminUserId" IS NULL)`, name: "EnquiryFollowUp_completion_actor_consistent")
+}
+
+model Client {
+  id                   String    @id @onCreate(uuid())
+  clientNumber         String    @unique
+  name                 String
+  primaryContactName   String
+  email                String
+  phone                String
+  website              String?
+  sourceEnquiryId      String?   @unique
+  createdByAdminUserId String
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @onCreate(now()) @onUpdate(now())
+
+  sourceEnquiry   Enquiry?         @relation(fields: [sourceEnquiryId], references: [id], onDelete: Restrict)
+  createdByAdmin  AdminUser        @relation("ClientCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "Client_createdByAdminUserId_createdAt")
+  projects        Project[]
+  portalUser      ClientUser?
+  portalAuditLogs ClientAuditLog[]
+  deliverables    ProjectDeliverable[]
+  revisionRequests DeliverableRevisionRequest[]
+
+  @@index([email])
+  @@index([createdByAdminUserId, createdAt], name: "Client_createdByAdminUserId_createdAt")
+}
+
+model Project {
+  id                   String        @id @onCreate(uuid())
+  projectNumber        String        @unique
+  clientId             String
+  title                String
+  description          String
+  budgetAmount         Decimal?
+  currencyCode         String?
+  startDate            DateTime?
+  targetDate           DateTime?
+  status               ProjectStatus @default(PLANNED)
+  progress             Int           @default(0)
+  createdByAdminUserId String
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @onCreate(now()) @onUpdate(now())
+
+  client         Client    @relation(fields: [clientId], references: [id], onDelete: Restrict, index: "Project_clientId_status")
+  createdByAdmin AdminUser @relation("ProjectCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "Project_createdByAdminUserId_createdAt")
+  milestones     ProjectMilestone[]
+  deliverables   ProjectDeliverable[]
+  revisionRequests DeliverableRevisionRequest[]
+
+  @@unique([id, clientId])
+
+  @@index([clientId, status], name: "Project_clientId_status")
+  @@index([status, updatedAt], name: "Project_status_updatedAt")
+  @@index([createdByAdminUserId, createdAt], name: "Project_createdByAdminUserId_createdAt")
+  @@check(expression: sql`("budgetAmount" IS NULL) = ("currencyCode" IS NULL)`, name: "Project_budget_currency_paired")
+  @@check(expression: sql`"budgetAmount" IS NULL OR "budgetAmount" >= 0`, name: "Project_budget_non_negative")
+  @@check(expression: sql`"currencyCode" IS NULL OR "currencyCode" ~ '^[A-Z]{3}$'`, name: "Project_currencyCode_iso3")
+  @@check(expression: sql`"progress" >= 0 AND "progress" <= 100`, name: "Project_progress_range")
+  @@check(expression: sql`"startDate" IS NULL OR "targetDate" IS NULL OR "targetDate" >= "startDate"`, name: "Project_dates_order")
+}
+
+model AdminAuditLog {
+  id          String           @id @onCreate(uuid())
+  adminUserId String
+  action      AdminAuditAction
+  targetType  String
+  targetId    String?
+  summary     String
+  createdAt   DateTime         @default(now())
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Restrict, index: "AdminAuditLog_adminUserId_createdAt")
+
+  @@index([adminUserId, createdAt], name: "AdminAuditLog_adminUserId_createdAt")
+  @@index([action, createdAt], name: "AdminAuditLog_action_createdAt")
+  @@index([targetType, createdAt], name: "AdminAuditLog_targetType_createdAt")
+  @@index([createdAt], name: "AdminAuditLog_createdAt")
+}
+
+model BusinessProfile {
+  id                   String   @id @onCreate(uuid())
+  singletonKey         String   @unique @default("DEFAULT")
+  businessName         String
+  tagline              String?
+  contactEmail         String
+  contactPhone         String
+  website              String?
+  address              String?
+  description          String?
+  updatedByAdminUserId String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @onCreate(now()) @onUpdate(now())
+
+  updatedByAdmin AdminUser @relation(fields: [updatedByAdminUserId], references: [id], onDelete: Restrict, index: "BusinessProfile_updatedByAdminUserId")
+
+  @@index([updatedByAdminUserId], name: "BusinessProfile_updatedByAdminUserId")
+  @@check(expression: sql`"singletonKey" = 'DEFAULT'`, name: "BusinessProfile_singleton_key_default")
+}
+
+model ClientUser {
+  id                   String    @id @onCreate(uuid())
+  clientId             String    @unique
+  email                String    @unique
+  displayName          String?
+  passwordHash         String
+  isActive             Boolean   @default(true)
+  lastLoginAt          DateTime?
+  createdByAdminUserId String
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @onCreate(now()) @onUpdate(now())
+
+  client         Client           @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  createdByAdmin AdminUser        @relation("ClientUserCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "ClientUser_createdByAdminUserId_createdAt")
+  sessions       ClientSession[]
+  auditLogs      ClientAuditLog[]
+  reviewedDeliverables ProjectDeliverable[] @relation("DeliverableReviewedByClient")
+  revisionRequests DeliverableRevisionRequest[]
+
+  @@unique([id, clientId])
+
+  @@index([createdByAdminUserId, createdAt], name: "ClientUser_createdByAdminUserId_createdAt")
+  @@index([isActive, createdAt], name: "ClientUser_isActive_createdAt")
+  @@check(expression: sql`email = lower(btrim(email))`, name: "ClientUser_email_normalized")
+}
+
+model ClientSession {
+  id           String    @id @onCreate(uuid())
+  clientUserId String
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  createdAt    DateTime  @default(now())
+  revokedAt    DateTime?
+
+  clientUser ClientUser @relation(fields: [clientUserId], references: [id], onDelete: Cascade, index: "ClientSession_clientUserId_expiresAt")
+
+  @@index([clientUserId, expiresAt], name: "ClientSession_clientUserId_expiresAt")
+  @@index([expiresAt])
+}
+
+model ClientAuditLog {
+  id           String            @id @onCreate(uuid())
+  clientUserId String
+  clientId     String
+  action       PortalAuditAction
+  targetType   String
+  targetId     String?
+  summary      String
+  createdAt    DateTime          @default(now())
+
+  clientUser ClientUser @relation(fields: [clientUserId], references: [id], onDelete: Restrict, index: "ClientAuditLog_clientUserId_createdAt")
+  client     Client     @relation(fields: [clientId], references: [id], onDelete: Restrict, index: "ClientAuditLog_clientId_createdAt")
+
+  @@index([clientUserId, createdAt], name: "ClientAuditLog_clientUserId_createdAt")
+  @@index([clientId, createdAt], name: "ClientAuditLog_clientId_createdAt")
+  @@index([action, createdAt], name: "ClientAuditLog_action_createdAt")
+  @@index([createdAt], name: "ClientAuditLog_createdAt")
+}
+
+model ProjectMilestone {
+  id                   String          @id @onCreate(uuid())
+  projectId            String
+  title                String
+  description          String?
+  sortOrder            Int             @default(0)
+  startDate            DateTime?
+  dueDate              DateTime?
+  status               MilestoneStatus @default(PLANNED)
+  progress             Int             @default(0)
+  completedAt          DateTime?
+  createdByAdminUserId String
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @onCreate(now()) @onUpdate(now())
+
+  project        Project              @relation(fields: [projectId], references: [id], onDelete: Restrict, index: "ProjectMilestone_projectId_sortOrder")
+  createdByAdmin AdminUser            @relation("MilestoneCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "ProjectMilestone_createdByAdminUserId_createdAt")
+  deliverables   ProjectDeliverable[]
+
+  @@unique([id, projectId])
+  @@index([projectId, sortOrder], name: "ProjectMilestone_projectId_sortOrder")
+  @@index([projectId, status], name: "ProjectMilestone_projectId_status")
+  @@index([dueDate], name: "ProjectMilestone_dueDate_idx")
+  @@index([createdByAdminUserId, createdAt], name: "ProjectMilestone_createdByAdminUserId_createdAt")
+  @@check(expression: sql`"sortOrder" >= 0`, name: "ProjectMilestone_sortOrder_non_negative")
+  @@check(expression: sql`"progress" >= 0 AND "progress" <= 100`, name: "ProjectMilestone_progress_range")
+  @@check(expression: sql`"startDate" IS NULL OR "dueDate" IS NULL OR "dueDate" >= "startDate"`, name: "ProjectMilestone_dates_order")
+}
+
+model ProjectDeliverable {
+  id                     String                  @id @onCreate(uuid())
+  projectId              String
+  clientId               String
+  milestoneId            String?
+  deliverableKey         String
+  version                Int                     @default(1)
+  title                  String
+  description            String?
+  storageKey             String?                 @unique
+  originalFileName       String?
+  mimeType               String?
+  byteSize               Int?
+  sha256Checksum         String?
+  reviewStatus           DeliverableReviewStatus @default(PENDING_REVIEW)
+  reviewedByClientUserId String?
+  reviewedAt             DateTime?
+  createdByAdminUserId   String
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @onCreate(now()) @onUpdate(now())
+
+  project          Project                      @relation(fields: [projectId, clientId], references: [id, clientId], onDelete: Restrict)
+  client           Client                       @relation(fields: [clientId], references: [id], onDelete: Restrict, index: "ProjectDeliverable_clientId_reviewStatus")
+  milestone        ProjectMilestone?            @relation(fields: [milestoneId, projectId], references: [id, projectId], onDelete: Restrict)
+  reviewedByClient ClientUser?                  @relation("DeliverableReviewedByClient", fields: [reviewedByClientUserId, clientId], references: [id, clientId], onDelete: Restrict)
+  createdByAdmin   AdminUser                    @relation("DeliverableCreatedBy", fields: [createdByAdminUserId], references: [id], onDelete: Restrict, index: "ProjectDeliverable_createdByAdminUserId_createdAt")
+  revisionRequests DeliverableRevisionRequest[]
+
+  @@unique([id, projectId])
+  @@unique([projectId, deliverableKey, version])
+  @@index([projectId, createdAt], name: "ProjectDeliverable_projectId_createdAt")
+  @@index([projectId, reviewStatus], name: "ProjectDeliverable_projectId_reviewStatus")
+  @@index([clientId, reviewStatus], name: "ProjectDeliverable_clientId_reviewStatus")
+  @@index([milestoneId, projectId], name: "ProjectDeliverable_milestoneId_projectId")
+  @@index([reviewedByClientUserId, clientId], name: "ProjectDeliverable_reviewedByClientUserId_clientId")
+  @@index([createdByAdminUserId, createdAt], name: "ProjectDeliverable_createdByAdminUserId_createdAt")
+  @@check(expression: sql`"version" >= 1`, name: "ProjectDeliverable_version_positive")
+  @@check(expression: sql`"byteSize" IS NULL OR "byteSize" > 0`, name: "ProjectDeliverable_byteSize_positive")
+  @@check(expression: sql`("storageKey" IS NULL) = ("originalFileName" IS NULL) AND ("storageKey" IS NULL) = ("mimeType" IS NULL) AND ("storageKey" IS NULL) = ("byteSize" IS NULL) AND ("storageKey" IS NULL) = ("sha256Checksum" IS NULL)`, name: "ProjectDeliverable_storage_metadata_consistent")
+  @@check(expression: sql`("reviewedAt" IS NULL) = ("reviewedByClientUserId" IS NULL)`, name: "ProjectDeliverable_review_actor_consistent")
+  @@check(expression: sql`("reviewStatus" = 'PENDING_REVIEW' AND "reviewedAt" IS NULL) OR ("reviewStatus" IN ('APPROVED', 'REVISION_REQUESTED') AND "reviewedAt" IS NOT NULL)`, name: "ProjectDeliverable_review_status_consistent")
+}
+
+model DeliverableRevisionRequest {
+  id                    String                @id @onCreate(uuid())
+  projectId             String
+  deliverableId         String
+  clientId              String
+  clientUserId          String
+  description           String
+  status                RevisionRequestStatus @default(OPEN)
+  adminResponse         String?
+  reviewedByAdminUserId String?
+  resolvedAt            DateTime?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @onCreate(now()) @onUpdate(now())
+
+  project         Project            @relation(fields: [projectId, clientId], references: [id, clientId], onDelete: Restrict)
+  deliverable     ProjectDeliverable @relation(fields: [deliverableId, projectId], references: [id, projectId], onDelete: Restrict)
+  client          Client             @relation(fields: [clientId], references: [id], onDelete: Restrict, index: "DeliverableRevisionRequest_clientId_status")
+  clientUser      ClientUser         @relation(fields: [clientUserId, clientId], references: [id, clientId], onDelete: Restrict)
+  reviewedByAdmin AdminUser?         @relation("RevisionReviewedByAdmin", fields: [reviewedByAdminUserId], references: [id], onDelete: Restrict, index: "DeliverableRevisionRequest_reviewedByAdminUserId")
+
+  @@index([projectId, createdAt], name: "DeliverableRevisionRequest_projectId_createdAt")
+  @@index([deliverableId, createdAt], name: "DeliverableRevisionRequest_deliverableId_createdAt")
+  @@index([clientId, status], name: "DeliverableRevisionRequest_clientId_status")
+  @@index([clientUserId, createdAt], name: "DeliverableRevisionRequest_clientUserId_createdAt")
+  @@index([reviewedByAdminUserId], name: "DeliverableRevisionRequest_reviewedByAdminUserId")
 }
