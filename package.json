@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "admin:init": "node scripts/admin-init.mjs",
     "prisma:emit": "node node_modules/prisma/dist/prisma.js contract emit",
     "prisma:migration:plan": "node node_modules/prisma/dist/prisma.js migration plan",
     "prisma:migrate": "node node_modules/prisma/dist/prisma.js db migrate"
@@ -17,6 +18,7 @@
     "@prisma/orm-postgres": "^8.0.1",
     "@prisma/orm-target-postgres": "^8.0.1",
     "@prisma/orm-toolchain": "^8.0.1",
+    "argon2": "^0.45.3",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
@@ -24,6 +26,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "resend": "^6.51.2",
+    "server-only": "^0.0.1",
     "temporal-polyfill": "^1.0.8",
     "zod": "^4.6.7"
   },
